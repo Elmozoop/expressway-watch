@@ -635,7 +635,6 @@ button.hw:hover .go span{transform:translateX(4px)}
 .btn.solid{background:var(--accent);color:var(--accent-ink)}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.line:hover{border-color:var(--ink-2)}
-.no-dl #csv{display:none}
 details.card summary{cursor:pointer;font-weight:900;font-size:22px;list-style:none}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::after{content:"  +";color:var(--muted)}
@@ -3441,11 +3440,6 @@ function dataHTML(h){
     <div class="actions"><button class="btn solid" id="csv">Download CSV</button><a class="btn line" href="${REPO}/tree/main/results">All results on GitHub</a></div>
     <p class="hint">In the CSV, an asterisk marks a quarter with no clear satellite image, where the stage from the quarter before is carried forward.</p></section>`;
 }
-// Inside the claude.ai artifact viewer, files go through its downloads capability (the viewer shows a
-// save prompt) and sharing is done from the viewer's own Share menu; elsewhere, a normal download.
-const VIEWER = !!(window.claude && typeof window.claude.use === "function");
-const DL = VIEWER ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
-if (VIEWER) DL.then(d => { if (!d) document.documentElement.classList.add("no-dl"); });
 async function downloadCSV(h){
   const P = h.periods, label = id => (h.stretches.find(s => s.id === id) || {}).label || id;
   const first = (row, k) => { const i = row.findIndex(([v]) => v >= k); return i < 0 ? "" : pretty(P[i]); };
@@ -3453,13 +3447,6 @@ async function downloadCSV(h){
     ...h.segs.map(s => [s.label, label(s.stretch), first(s.row, 3), first(s.row, 4), STAGES[s.row[s.row.length - 1][0]].name, ...s.row.map(([v, f]) => STAGES[v].name + (f ? "*" : ""))])];
   const csv = "﻿" + rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\r\n");
   const filename = `${h.id}-stages.csv`;
-  if (VIEWER){
-    const d = await DL;
-    if (!d){ toast("Downloads aren't available here. The CSVs are on GitHub."); return; }
-    try { const r = await d.save({filename, data: csv}); if (r.status === "saved") toast("CSV saved"); }
-    catch (e){ if (e && e.code !== "declined") toast("Couldn't save the file here. The CSVs are on GitHub."); }
-    return;
-  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"})); a.download = filename;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -3491,7 +3478,7 @@ function renderHw(){
   view.innerHTML = `
   <header class="band edge hwhead"><div class="lanes" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="inner">
     <div class="topbar"><a class="brand" href="#" id="brand2" aria-label="Expressway Watch, all highways">${brandHTML}</a>
-      <div class="hwnav"><button class="back" id="back">← All highways</button><button class="compare" id="compareHw" title="Compare with another highway"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Compare</span></button>${VIEWER ? "" : `<button class="share" id="share">${shareIcon}Share</button>`}</div></div>
+      <div class="hwnav"><button class="back" id="back">← All highways</button><button class="compare" id="compareHw" title="Compare with another highway"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Compare</span></button><button class="share" id="share">${shareIcon}Share</button></div></div>
     <div class="hwband">
       <div class="hwtext">
         <p class="eyebrow">${esc(h.authority)} · ${esc(h.states)}</p>
@@ -3808,7 +3795,7 @@ function renderComparison(h1, h2){
   view.innerHTML = `
   <header class="band edge hwhead"><div class="lanes" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div><div class="inner">
     <div class="topbar"><a class="brand" href="#" id="brandComp" aria-label="Expressway Watch, all highways">${brandHTML}</a>
-      <div class="hwnav"><button class="back" id="backComp">← All highways</button>${VIEWER ? "" : `<button class="share" id="shareComp">${shareIcon}Share</button>`}</div></div>
+      <div class="hwnav"><button class="back" id="backComp">← All highways</button><button class="share" id="shareComp">${shareIcon}Share</button></div></div>
     <div class="cmphead">
       <p class="eyebrow">Side by side · same images, same method</p>
       <h1>${hs.map((h, k) => `<span class="rname" style="--c:${CMPC[k]}">${esc(h.name.replace(/\s+Expressway$/, ""))}</span>`).join(' <span class="vs">vs</span> ')}</h1>
