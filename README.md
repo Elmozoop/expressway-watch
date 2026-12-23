@@ -186,6 +186,7 @@ tools/highways.json                     what the dashboard shows for each highwa
 tools/dashboard_template.html           the dashboard page: markup, styles and scripts
 tools/build_dashboard.py                builds docs/ from the template and the notebook results
 tools/render_pages.py                   re-renders docs/ from the template alone
+tools/export_data.py                    writes docs/data/, one CSV per expressway (run by both of the above)
 tools/test_dashboard.py                 browser test of the built dashboard (Playwright)
 tools/whole_route_figures.py            whole-route chart and summary table from the results folders
 tools/netlify_build.sh                  Netlify's build step (see netlify.toml)

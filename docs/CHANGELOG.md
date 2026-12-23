@@ -1,5 +1,14 @@
 # Changelog: how the method changed after checking it on real data
 
+## v5.5: nothing freezes while it opens, and Back works
+- **Opening.** On a cold start the page is held up for about 340 ms in all instead of 700 to 870 ms, and the longest single freeze is about 200 ms instead of 340 to 490 ms (medians of six cold starts each, two runs, one laptop, web fonts left out). Highway pages open as before, in about 250 ms. The check for a graphics card runs in a worker; the 3D scene is built in some twenty short steps with a rest between them, and handed to the GPU in batches while it is still invisible; the "How to read it" charts are drawn once the page is up. The scene appears about 0.4 s later than before in exchange.
+- **Slow networks.** The scene and charts waited for the page's `load` event, which a slow web font could hold up for half a minute. They now wait 2.5 s at most.
+- **Back.** Opening a highway or a comparison used to overwrite the history entry, so Back left the site. Each page is its own step now, and Back and "All highways" return to the place on the home page that was left.
+- **Two dead links.** "One-page summary (PDF)" and "All results on GitHub" led to 404 pages. `docs/data/` now holds every road's table as a CSV, the same as the Download CSV button gives, written by `tools/export_data.py` at each build, and both links go there.
+- **Cards** are links: they can be opened in a new tab, and Compare is no longer a button inside a button. An axe check finds nothing on the home, highway and comparison pages.
+- **Looks.** The quarter-by-quarter grid fills its card on a wide screen; on phones a stray "Swipe" label no longer covers the route map and the chart's "paving line" label is not cut off; the big percentage uses the same figures as the cards.
+- **Less to download.** The v4 opening scene, 540 lines nothing called any more, is gone, and a comparison page no longer fetches three.js.
+
 ## v5.2: visual polish
 - **Home cards.** Each road is drawn brighter on a faint survey grid, with a ring at its start and a dot at its end, below the status pill instead of under it. The paved share is a large amber figure, the bars line up across a row, and a last row of one or two cards sits in the middle instead of leaving a hole.
 - **Opening.** A soft shade behind the top bar keeps the navigation readable over the bright sky of the scene.

@@ -286,7 +286,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .hwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:30px;perspective:1100px}
 .hw{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:0;text-align:left;color:inherit;overflow:hidden;display:grid;grid-template-rows:auto 1fr;transform-style:preserve-3d;will-change:transform}
-button.hw:hover{box-shadow:0 22px 50px rgba(20,30,50,.18)}
+.hw.ready:hover{box-shadow:0 22px 50px rgba(20,30,50,.18)}
 .hw .art{height:176px;background:var(--night);position:relative;overflow:hidden}
 .hw .art svg{position:absolute;inset:0;width:100%;height:100%}
 .hw .art .pill{position:absolute;left:14px;top:14px}
@@ -299,7 +299,7 @@ button.hw:hover{box-shadow:0 22px 50px rgba(20,30,50,.18)}
 .hw .meta b{color:var(--ink);font-size:19px;font-weight:900;margin-right:4px}
 .go{font-weight:800;color:var(--accent);display:inline-flex;gap:6px;align-items:center}
 .go span{transition:transform .2s}
-button.hw:hover .go span{transform:translateX(4px)}
+.hw.ready:hover .go span{transform:translateX(4px)}
 
 .compare-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px}
 .compare-btn:hover{background:var(--chainage-pale);border-color:var(--chainage);color:var(--void)}
@@ -759,23 +759,6 @@ details .body a{color:var(--accent)}
   .gridbox{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 }
 
-/* Swipe indicator for horizontal scroll areas */
-@media (pointer:coarse) {
-  .tiles::after,
-  .overview::after,
-  .gridbox::after {
-    content:"← Swipe →";
-    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
-    font-size:11px;color:var(--muted);opacity:0.6;
-    pointer-events:none;white-space:nowrap;
-    animation: swipe-hint 2s ease-in-out infinite;
-  }
-  @keyframes swipe-hint {
-    0%,100%{opacity:0.3;transform:translateX(-50%) translateX(-5px)}
-    50%{opacity:0.8;transform:translateX(-50%) translateX(5px)}
-  }
-}
-
 /* --- enhanced: smooth scrolling for anchor links on mobile --- */
 @media (prefers-reduced-motion: no-preference) {
   html{scroll-behavior:smooth}
@@ -938,7 +921,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
   .nav a:hover,.foot a:hover,.trust .links a:hover{background-size:100% 1.5px}
   /* highway cards rise on hover; the stage bar fills from the left as the card arrives */
   .hw{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
-  button.hw:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,26,20,.12)}
+  .hw.ready:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,26,20,.12)}
   .minibar div{transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
   .minibar.pending div{transform:scaleX(0)}
   .minibar div:nth-child(2){transition-delay:.12s} .minibar div:nth-child(3){transition-delay:.24s} .minibar div:nth-child(4){transition-delay:.36s}
@@ -984,7 +967,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 .btn.primary{background:var(--ink);color:var(--accent-ink);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .btn.ghost{color:var(--ink);border:1.5px solid rgba(245,235,221,.55);background:transparent}
 .btn.ghost:hover{background:rgba(245,235,221,.08);border-color:var(--ink)}
-button.hw:hover{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hw.ready:hover{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 /* the dark asphalt of a route drawing gets a soft light outline, so it reads on the dark cards and maps */
 /* (no drop-shadow glow on the maps: a filter over a large SVG is redrawn on every frame of its colour transitions, which made scrolling stutter) */
 /* the opening: an evening sky behind the scene; the words sit on a solid panel with a short soft edge, no wash */
@@ -1051,8 +1034,8 @@ button.hw:hover{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 
 /* ============ smooth motion ============
    GSAP moves these every frame (card tilt and arrival, the magnetic button): CSS eases only their colours and shadows */
-.hw,button.hw{transition:border-color .2s,box-shadow .25s}
-button.hw:hover{transform:none}
+.hw{transition:border-color .2s,box-shadow .25s}
+.hw.ready:hover{transform:none}
 .btn.magnet{transition:box-shadow .18s,background-color .18s,border-color .18s}
 .btn.magnet:hover,.btn.magnet:active{transform:none}
 
@@ -1199,9 +1182,9 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
 .search input:focus{outline:none;border-color:var(--mark);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
 .search input::placeholder{color:var(--muted)}
 /* a card answers the pointer: an amber edge, and its road lights up a little */
-button.hw:hover{border-color:rgba(245,158,11,.6)}
+.hw.ready:hover{border-color:rgba(245,158,11,.6)}
 .hw .art svg{transition:opacity .25s;opacity:.92}
-button.hw:hover .art svg{opacity:1}
+.hw.ready:hover .art svg{opacity:1}
 .place:hover{border-color:var(--mark)}
 .yr:hover{border-color:var(--mark)}
 /* the three checks: the same serif amber figures as the cards */
@@ -1221,10 +1204,19 @@ button.hw:hover .art svg{opacity:1}
 .cmpcol .big b{color:var(--c);font-family:var(--serif);font-weight:600}
 /* the story map sits on the same faint survey grid as the cards */
 .mapcard{background-image:linear-gradient(rgba(245,235,221,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,235,221,.03) 1px,transparent 1px);background-size:100% 28px,28px 100%}
+
+/* ---- v5.5 ---- */
+.hw{position:relative}
+.hw-open{color:inherit;text-decoration:none}
+.hw-open::after{content:"";position:absolute;inset:0;border-radius:inherit;cursor:pointer}      /* the whole card is the link */
+.hw-open:focus-visible{outline:none}
+.hw.ready:has(.hw-open:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.hw .compare-btn{position:relative;z-index:1}
+.bignum b{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}      /* the same figures as the cards and the comparison */
 </style>
 </head>
 <body>
-<noscript><div class="noscript">This dashboard needs JavaScript to draw its maps and charts. The results, a one-page PDF summary and the code are on <a href="https://github.com/Elmozoop/expressway-watch">GitHub</a>.</div></noscript>
+<noscript><div class="noscript">This dashboard needs JavaScript to draw its maps and charts. The results and the code are on <a href="https://github.com/Elmozoop/expressway-watch">GitHub</a>.</div></noscript>
 <div id="progress" aria-hidden="true"></div>
 
 <div id="home">
@@ -1356,7 +1348,7 @@ button.hw:hover .art svg{opacity:1}
       <p class="eyebrow" data-reveal>Can you trust it?</p>
       <h2 id="trustTitle" data-reveal>Checked against what actually happened</h2>
       <div class="trust-grid" id="trustgrid"></div>
-      <p class="links" data-reveal><a href="https://github.com/Elmozoop/expressway-watch/blob/main/docs/METHOD.md">How the method works</a><a href="https://github.com/Elmozoop/expressway-watch">Code and data on GitHub</a><a href="https://github.com/Elmozoop/expressway-watch/blob/main/docs/Expressway_Watch_summary.pdf">One-page summary (PDF)</a></p>
+      <p class="links" data-reveal><a href="https://github.com/Elmozoop/expressway-watch/blob/main/docs/METHOD.md">How the method works</a><a href="https://github.com/Elmozoop/expressway-watch">Code and data on GitHub</a><a href="https://github.com/Elmozoop/expressway-watch/tree/main/docs/data">All the data (CSV)</a></p>
     </div>
   </section>
   <footer class="inner foot" id="foot1"></footer>
@@ -1382,6 +1374,9 @@ const STAGES = [
   {name: "Paved", c: "#5a7396"}
 ];
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// once the page has loaded; a slow web font or image can hold "load" up for half a minute, so 2.5 s is waited at most
+const whenUp = fn => { if (document.readyState === "complete"){ fn(); return; }
+  let done = false; const go = () => { if (!done){ done = true; fn(); } }; addEventListener("load", go, {once: true}); setTimeout(go, 2500); };
 let G_ = null;                                   // gsap, once motion is set up
 const anim = () => G_ && !REDUCE;
 const pretty = q => q.slice(0,4) + " " + q.slice(4);
@@ -1537,8 +1532,9 @@ function makeCompare(box, barBox, place, before, afterDefault, onAfter){
 /* ================= home: opening scene, an expressway taken apart (three.js) ================= */
 // The opening scene: a stretch of expressway being built, seen from a camera that flies beside it.
 // Excavator, roller and paver work in place while the road and the fields travel past; a 42 s loop.
-function makeDiorama(T, canvas, opt = {}){
-const REDUCE = !!opt.still;
+// Built in short steps: `await breath()` lets the page draw and answer between them, and waits out a scroll.
+async function makeDiorama(T, canvas, opt = {}){
+const REDUCE = !!opt.still, breath = opt.breath || (() => 0);
 // lit and coloured on three.js r149: newer versions are asked for r149's colour handling and light units
 if (T.ColorManagement && "enabled" in T.ColorManagement) T.ColorManagement.enabled = false;
 const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
@@ -1551,6 +1547,7 @@ const LOOKS = {   // sky-matched haze (far out, so the land stays crisp), sunlig
   blueprint: {fog: 0xbccbd8, near: 120, far: 330, sun: 0xf2f6ff, sunI: 2.1, sunAt: [-55, 62, 40], sky: 0xc5d6ec, ground: 0x56606e, hemiI: .9,  exp: 1.0},
   monsoon:   {fog: 0xc9d0ca, near: 90,  far: 280, sun: 0xe6ece4, sunI: 1.3, sunAt: [-30, 85, 30], sky: 0xd3dbd7, ground: 0x55604a, hemiI: 1.05, exp: 1.12}
 };
+await breath();
 const LOOK = LOOKS[(typeof opt !== "undefined" && opt.look) || document.documentElement.dataset.look] || LOOKS.day;
 renderer.toneMappingExposure = LOOK.exp;
 scene.fog = new T.Fog(new T.Color(LOOK.fog).convertSRGBToLinear(), LOOK.near, LOOK.far);
@@ -1573,8 +1570,10 @@ const speckle = (g, w, h, r, n, cols, s0, s1) => { const img = g.getImageData(0,
 const asphaltTex = texture(512, 512, (g, w, h, r) => { g.fillStyle = "#2c2d31"; g.fillRect(0, 0, w, h);
   speckle(g, w, h, r, 26000, ["#3a3b40", "#232428", "#45464b", "#1d1e22"], .8, 2.2);
   for (let i = 0; i < 14; i++){ g.strokeStyle = "rgba(0,0,0,.18)"; g.lineWidth = 6 + r() * 10; g.beginPath(); const y = r() * h; g.moveTo(0, y); g.lineTo(w, y + (r() - .5) * 20); g.stroke(); } });
+await breath();
 const gravelTex = texture(512, 512, (g, w, h, r) => { g.fillStyle = "#a99f8f"; g.fillRect(0, 0, w, h);
   speckle(g, w, h, r, 30000, ["#c4bba9", "#8e8577", "#b3a996", "#776f63", "#d2c9b6"], 1, 3.6); });
+await breath();
 const soilTex = texture(512, 512, (g, w, h, r) => { g.fillStyle = "#9c7550"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 9; i++){ g.fillStyle = i % 2 ? "rgba(70,45,25,.10)" : "rgba(255,230,190,.06)"; g.fillRect(0, i * h / 9, w, h / 18); }
   speckle(g, w, h, r, 22000, ["#8a6444", "#b08560", "#6f4f34", "#c09670"], 1, 4);
@@ -1587,6 +1586,7 @@ const C = {earth: 0x9c7550, earthTop: 0xa98260, gravel: 0xb0a694, asphalt: 0x2c2
 const SPEED = 1.45, SPAN = 150, HALF = SPAN / 2;                 // the strip is longer than the screen, so pieces wrap out of sight
 const wrap = x => ((x + HALF) % SPAN + SPAN) % SPAN - HALF;
 
+await breath();
 // farmland: a canvas of plots and crop rows that scrolls with the road
 const fields = (() => { const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d"), r = rng(9);
   const crops = [["#6f8a3e", "#788f45"], ["#7a9147", "#839a50"], ["#66803a", "#6f8842"], ["#b29a4c", "#bba454"], ["#8c6f4e", "#94785a"], ["#a39070", "#ab987a"], ["#5f7a37", "#67823e"], ["#748c42", "#7d944a"]];
@@ -1604,6 +1604,7 @@ const fields = (() => { const c = document.createElement("canvas"); c.width = 20
         if (dark){ d[o] *= .93; d[o + 1] *= .93; d[o + 2] *= .93; } else { d[o] += (255 - d[o]) * .07; d[o + 1] += (255 - d[o + 1]) * .07; d[o + 2] += (230 - d[o + 2]) * .07; } } }
     g.putImageData(img, 0, 0); }
   const t = new T.CanvasTexture(c); if ("colorSpace" in t) t.colorSpace = T.SRGBColorSpace; else t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
+await breath();
 const GW = 360, GD = 320;                                      // farmland out to where the fog takes over
 fields.repeat.set(GW / 130, GD / 130);
 const ground = mesh(new T.PlaneGeometry(GW, GD), new T.MeshStandardMaterial({map: fields, roughness: .95}), scene, false); ground.rotation.x = -Math.PI / 2;
@@ -1640,6 +1641,7 @@ const pieces = Array.from({length: N}, (_, i) => { const g = new T.Group(); scen
     [-1.3, 1.3].forEach(z => mesh(PG.glow, PM.glow, lamp, false).position.set(0, 3.12, z)); }
   g.userData = {emb, gsb, wmm, dbm, asph, marks, lamp, x0: i * P}; return g; });
 
+await breath();
 // scenery beside the road: trees, a few village houses, field huts; all ride along and wrap
 const scenery = [], r = rng(21);
 const leafMats = C.leaf.map(c => M(c, {r: .9, flat: true}));
@@ -1657,6 +1659,7 @@ const crowns = Array.from({length: 12}, () => { const n = 5 + ((r() * 4) | 0), p
     const px = (r() - .5) * 1.1, py = 1.45 + r() * .7, pz = (r() - .5) * 1.1, sy = .78 + r() * .2;
     parts.push(geo.applyMatrix4(new T.Matrix4().makeScale(1, sy, 1).setPosition(px, py, pz))); }
   return mergeGeos(parts); });
+await breath();
 const tree = () => { const g = new T.Group(), s = .8 + r() * .8, mat = leafMats[(r() * leafMats.length) | 0];
   const trunk = mesh(trunkGeo, trunkMat, g); trunk.scale.setScalar(s); trunk.position.y = .65 * s; trunk.rotation.z = (r() - .5) * .15;
   mesh(crowns[(r() * crowns.length) | 0], mat, g).scale.setScalar(s);
@@ -1665,12 +1668,13 @@ const house = () => { const g = new T.Group(), w = 1.8 + r() * 1.2, d = 1.6 + r(
   mesh(new T.BoxGeometry(w, 1.2, d), M(C.wall, {r: .95}), g).position.y = .6;
   const roof = mesh(new T.ConeGeometry(Math.max(w, d) * .78, .9, 4), M(C.roof, {r: .85}), g); roof.position.y = 1.65; roof.rotation.y = Math.PI / 4; roof.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d));
   return g; };
-for (let i = 0; i < 130; i++){ const side = r() < .5 ? -1 : 1, z = side * (8.6 + Math.pow(r(), 1.5) * 46), obj = r() < .05 ? house() : tree();
+for (let i = 0; i < 130; i++){ if (i % 45 === 44) await breath(); const side = r() < .5 ? -1 : 1, z = side * (8.6 + Math.pow(r(), 1.5) * 46), obj = r() < .05 ? house() : tree();
   obj.position.set(0, 0, z); obj.rotation.y = r() * 6; obj.userData.x0 = r() * SPAN;
   obj.traverse(m => { if (m.isMesh) m.receiveShadow = false; }); scene.add(obj); scenery.push(obj); }
 // (nothing stands on the moving fields by itself: every prop rides the road or a machine)
 const site = new T.Group(); scene.add(site);
 
+await breath();
 // ---------- the machines (fixed in place; the road travels under them) ----------
 const EXC = -26, GRD = -15, ROL = -6, PAV = 4, TROL = 13;       // excavator, grader, roller, paver, tandem roller along the road
 const Y = M(C.yellow, {r: .42, m: .15}), Y2 = M(0xd49a00, {r: .5, m: .15}), D = M(C.dark, {r: .55, m: .3}), TRK = M(0x232429, {r: .7, m: .4}), STEEL = M(C.steel, {r: .32, m: .85}),
@@ -1731,6 +1735,7 @@ box(1.05, .12, 1.3, D, bucket, .38, -.58, 0);                               // f
 for (let k = 0; k < 5; k++){ const tooth = mesh(new T.ConeGeometry(.08, .3, 6), STEEL, bucket); tooth.rotation.z = -Math.PI / 2; tooth.position.set(1, -.58, -.48 + k * .24); }
 const scoop = mesh(new T.SphereGeometry(.48, 10, 8), M(C.earth), bucket); scoop.position.set(.42, -.2, 0);
 
+await breath();
 // --- roller: steel drum in a yoke at the front, an articulated joint, engine and big tyres at the back ---
 const rol = new T.Group(); rol.position.set(ROL, 1.57, 0); rol.scale.setScalar(.74); scene.add(rol);
 const drum = cylZ(.95, 2.5, STEEL, rol, 1.25, .95, 0, 22);
@@ -1748,6 +1753,7 @@ cylY(.05, .45, D, rol, -.55, 2.2, 0); mesh(new T.TorusGeometry(.22, .035, 6, 14)
 canopy(rol, -.95, 1.95, 0, 1.7, 2, 1.45, Y);
 beacon(rol, -.95, 3.5, 0); exhaust(rol, -2.3, 1.8, .8);
 
+await breath();
 // --- paver: tracks, a hopper with wings at the front (left), auger and screed at the back (right) ---
 const pav = new T.Group(); pav.position.set(PAV, 1.57, 0); pav.scale.set(.72, .72, .86); scene.add(pav);  // its screed still spans a carriageway
 track(pav, 3.9, -1.55, .7); track(pav, 3.9, 1.55, .7);
@@ -1770,6 +1776,7 @@ canopy(pav, .7, 2.05, 0, 1.8, 3.2, 1.4, Y);
 beacon(pav, .7, 3.6, 1.1); exhaust(pav, -.9, 1.92, -1.2);
 const SCREED = PAV + 2.2 * .72;
 
+await breath();
 // --- tipper truck backed up to the paver, body raised, feeding the hopper ---
 const truck = new T.Group(); truck.position.set(PAV - 4.5, 1.57, 0); truck.scale.setScalar(.72); scene.add(truck);
 box(6.2, .35, 1.4, D, truck, -.5, .8, 0);                                    // chassis
@@ -1788,6 +1795,7 @@ box(3.7, .2, 2.3, M(0x3b3c42), tip, -1.95, 1.3, 0);                          // 
 [-1, 1].forEach(s => { box(1.2, .1, .5, D, truck, -2.85, 1.05, s * 1.12); box(2.2, .1, .5, D, truck, 1.07, 1.05, s * 1.12); });   // mudguards
 
 
+await breath();
 // --- motor grader, spreading the sub-base with its angled blade (front to the left, cab over the rear wheels) ---
 const grd = new T.Group(); grd.position.set(GRD, 1.45, 0); grd.scale.setScalar(.72); scene.add(grd);
 box(5.8, .38, .55, Y, grd, .1, 1.25, 0);                                   // the long frame
@@ -1805,6 +1813,7 @@ box(2.4, .95, 2, Y, trl, 0, 1.35, 0);
 [-1, 1].forEach(sd => [-1.6, 1.6].forEach(x => box(1.15, .95, .12, Y, trl, x, .95, sd * 1.18)));
 box(.6, .55, .6, D, trl, 0, 2.1, 0);
 canopy(trl, 0, 1.82, 0, 1.4, 1.7, 1.2, Y); beacon(trl, 0, 3.12, 0);
+await breath();
 // --- crew in hi-vis: the screed operator, riding the paver ---
 const workers = [];
 const worker = (x, y, z, ry, flag) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
@@ -1834,6 +1843,7 @@ const cars = Array.from({length: 7}, (_, k) => { const g = new T.Group(); g.scal
   mesh(new T.BoxGeometry(1, .42, .85), M(C.glass, {r: .06, m: .6}), g).position.set(-.1, .75, 0);
   g.userData = {lane: [-3, -1, 1, 3][k % 4], x0: k * 21, v: k % 4 < 2 ? -1.6 - (k % 3) * .5 : 1.4 + (k % 3) * .6}; scene.add(g); return g; });
 
+await breath();
 // ---------- light ----------
 const hemi = new T.HemisphereLight(lin(LOOK.sky), lin(LOOK.ground), LOOK.hemiI); scene.add(hemi);
 const sun = new T.DirectionalLight(lin(LOOK.sun), LOOK.sunI); sun.position.set(...LOOK.sunAt); sun.castShadow = true;
@@ -1950,6 +1960,7 @@ function frame(){
 // ---------- labels pinned to the scene ----------
 // Each says what the thing is and which stage the tracker reads there. A label shows only when its point is on
 // screen, in front of the camera, and clear of the page's own words and of the labels already placed.
+await breath();
 const LABEL_LAYER = (typeof opt !== "undefined" && opt.labels) || document.getElementById("labels");
 const AVOID = (typeof opt !== "undefined" && opt.avoid) || ".copybar, .bar";
 const STAGE_C = {1: "#4a7c3a", 3: "#b85c2a", 4: "#2d3a4a"};
@@ -2067,551 +2078,22 @@ function fly(t){
     if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
     const ws = new T.Vector3(); m.getWorldScale(ws);
     if (m.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < .45) m.castShadow = false; });
-  return {resize, lower, frame: (p, t, ct) => { pose(t); fly(ct === undefined ? t : ct); renderer.render(scene, camera); },
+  // The first drawing is where the GPU is sent every texture, shape and shader. Done at once it froze the page for ~0.1 s, so
+  // it goes in batches, onto the canvas while it is still invisible.
+  async function prime(){
+    pose(0); fly(0);
+    for (const t of [asphaltTex, gravelTex, soilTex, fields, puffTex]){ renderer.initTexture(t); await breath(); }
+    if (renderer.compileAsync) await renderer.compileAsync(scene, camera).catch(() => {});      // the shaders, off the main thread (three.js r158+)
+    const kids = scene.children.filter(o => o.visible && !o.isLight); kids.forEach(o => { o.visible = false; });
+    for (let k = 0; k < kids.length; k += 14){
+      kids.slice(k, k + 14).forEach(o => { o.visible = true; });
+      renderer.render(scene, camera); await breath();
+    }
+  }
+  return {resize, lower, prime, frame: (p, t, ct) => { pose(t); fly(ct === undefined ? t : ct); renderer.render(scene, camera); },
           pick, focus, release, reset: () => { FOC.mode = 0; FOC.k = -1; FOC.b = 1; }, moving: () => FOC.mode !== 0 && FOC.b < 1,
-          tourAt: k => FOCUS[k][2] * LOOP / SHOTS.length, names: LABELS.map(l => l.name), warm: () => { pose(0); fly(0);           // three.js r158+ compiles the shaders off the main thread where the browser can; older ones block
-            return renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : renderer.compile(scene, camera); },
+          tourAt: k => FOCUS[k][2] * LOOP / SHOTS.length, names: LABELS.map(l => l.name),
           span: () => [0, W, 0, H], spanX: () => [0, W], anchors: () => ({}), explodeOf: () => 0, ORDER: []};
-}
-function makeIntro3D(T, canvas, opt = {}){
-  const renderer = new T.WebGLRenderer({canvas, antialias: !opt.soft, alpha: true});
-  renderer.outputEncoding = T.sRGBEncoding;
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = .96;
-  renderer.shadowMap.enabled = !opt.soft;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.localClippingEnabled = true;
-  renderer.debug.checkShaderErrors = false;           // don't stall the page waiting on the GPU to report
-  const maxAniso = renderer.capabilities.getMaxAnisotropy();
-  const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 1, 1000);
-
-  // ---------- textures, drawn on canvases (a seeded random, so every visit draws the same fields) ----------
-  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const tex = (w, h, draw, rx = 1, ry = 1) => {
-    const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
-    const t = new T.CanvasTexture(c); if ("colorSpace" in t) t.colorSpace = T.SRGBColorSpace; else t.encoding = T.sRGBEncoding; t.anisotropy = Math.min(8, maxAniso);
-    if (opt.soft){ t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.anisotropy = 1; }     // drawn in software: skip the extras
-    if (rx !== 1 || ry !== 1){ t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); }
-    return t;
-  };
-  // specks of light and dark: gathered into a few shapes by strength and drawn in one go each, which is far quicker
-  // than thousands of separate fills
-  const grain = (g, w, h, n, seed, a = .18, s = 2.2) => {
-    const r = rng(seed), B = 6, P = [0, 1].map(() => Array.from({length: B}, () => new Path2D()));
-    for (let i = 0; i < n; i++){ const light = r() > .5, k = Math.min(B - 1, (r() * B) | 0), z = .6 + r() * s; P[light ? 0 : 1][k].rect(r() * w, r() * h, z, z); }
-    g.save(); [["#fff", a], ["#000", a * 1.3]].forEach(([c, m], j) => { g.fillStyle = c; P[j].forEach((path, k) => { g.globalAlpha = m * (k + .5) / B; g.fill(path); }); }); g.restore();
-  };
-  const solid = (hex, seed, n = 2600, a = .16, s = 2.2, rx = 1, ry = 1) => tex(256, 256, (g, w, h) => { g.fillStyle = hex; g.fillRect(0, 0, w, h); grain(g, w, h, n, seed, a, s); }, rx, ry);
-
-  // farmland seen from above: a patchwork of plots, like the satellite images further down the page
-  const fields = tex(1024, 576, (g, w, h) => {
-    const r = rng(7), greens = ["#3f6b2d", "#4b7a34", "#5a883c", "#6a9444", "#789f4b", "#476f31"], browns = ["#7d6c47", "#8c7850", "#9a8356", "#6f5f3f"];
-    g.fillStyle = "#4a7433"; g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h;){
-      const rh = 34 + r() * 60;
-      for (let x = 0; x < w;){ const cw = 40 + r() * 120; g.fillStyle = r() < .72 ? greens[(r() * greens.length) | 0] : browns[(r() * browns.length) | 0]; g.fillRect(x, y, cw, rh);
-        // crop rows
-        g.strokeStyle = "rgba(0,0,0,.07)"; g.lineWidth = 1; const vert = r() < .5; g.beginPath();
-        for (let k = 3; k < (vert ? cw : rh); k += 5){ if (vert){ g.moveTo(x + k, y); g.lineTo(x + k, y + rh); } else { g.moveTo(x, y + k); g.lineTo(x + cw, y + k); } }
-        g.stroke();
-        g.strokeStyle = "rgba(40,55,30,.55)"; g.lineWidth = 1.6; g.strokeRect(x, y, cw, rh); x += cw; }
-      y += rh;
-    }
-    grain(g, w, h, 9000, 11, .12, 2);
-    for (let i = 0; i < 70; i++){ g.fillStyle = `rgba(30,52,24,${.5 + r() * .4})`; g.beginPath(); g.arc(r() * w, r() * h, 2 + r() * 4, 0, 7); g.fill(); }   // trees
-  });
-  const soil = tex(512, 128, (g, w, h) => {
-    const bands = [["#3e3024", .16], ["#5a4430", .3], ["#6d5238", .3], ["#7a5d3f", .24]]; let y = 0;
-    bands.forEach(([c, f]) => { g.fillStyle = c; g.fillRect(0, y, w, h * f + 1); y += h * f; });
-    grain(g, w, h, 5000, 3, .2, 2);
-  }, 2, 1);
-  const cleared = tex(512, 512, (g, w, h) => { g.fillStyle = "#b79d69"; g.fillRect(0, 0, w, h); grain(g, w, h, 12000, 5, .2, 2.4);
-    g.strokeStyle = "rgba(90,70,40,.25)"; g.lineWidth = 3; for (let k = 0; k < 9; k++){ const x = 30 + k * 55; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 20, h * .3, x - 20, h * .6, x + 10, h); g.stroke(); } });  // tyre tracks
-  const embSide = solid("#a86a3e", 13, 3000, .15, 2.4, 3, 3);
-  const embCap = tex(512, 128, (g, w, h) => { g.fillStyle = "#a86a3e"; g.fillRect(0, 0, w, h); for (let k = 0; k < 6; k++){ g.fillStyle = k % 2 ? "rgba(255,230,200,.07)" : "rgba(60,30,10,.1)"; g.fillRect(0, k * h / 6, w, h / 6); } grain(g, w, h, 5000, 17, .18, 2.4); });
-  embCap.wrapS = embCap.wrapT = T.RepeatWrapping; embCap.repeat.set(1 / 38, 1 / 3.2); embCap.offset.set(.5, 0);
-  const asphaltTop = tex(448, 576, (g, w, h) => {
-    const u = w / 28;                                   // canvas pixels per metre across the road
-    g.fillStyle = "#2a2d33"; g.fillRect(0, 0, w, h); grain(g, w, h, 16000, 23, .12, 1.6);
-    const X = m => w / 2 + m * u;
-    g.fillStyle = "#3a5a31"; g.fillRect(X(-1.1), 0, 2.2 * u, h);            // grass median
-    g.fillStyle = "#34373e"; g.fillRect(X(-14), 0, 1.2 * u, h); g.fillRect(X(12.8), 0, 1.2 * u, h);   // paved shoulders
-    g.fillStyle = "#eef0f2";
-    [-12.6, -1.4, 1.4, 12.6].forEach(m => g.fillRect(X(m) - 1.6, 0, 3.2, h));                          // edge lines
-    [-8.75, -5, 5, 8.75].forEach(m => { for (let y = 6; y < h; y += 72) g.fillRect(X(m) - 1.4, y, 2.8, 30); });   // lane dashes
-  });
-
-  // --- enhanced: asphalt normal map for micro-surface detail ---
-  const asphaltNormal = tex(512, 512, (g, w, h) => {
-    const r = rng(88);
-    g.fillStyle = "#8080ff"; g.fillRect(0, 0, w, h); // flat normal base
-    for (let i = 0; i < 8000; i++) {
-      const x = r() * w, y = r() * h, s = 1 + r() * 2;
-      g.fillStyle = `rgba(${128 + Math.floor(r() * 20)},${128 + Math.floor(r() * 20)},255,${0.03 + r() * 0.05})`;
-      g.fillRect(x, y, s, s);
-    }
-  });
-
-  // ---------- geometry ----------
-  const L = 36, HL = L / 2;                             // length of the block along the road (z)
-  // without a graphics card, the simpler Lambert shading: it looks the same on these matt surfaces and is far quicker to set up
-  const std = (map, extra = {}) => {
-    if (!opt.soft) {
-      const mat = new T.MeshStandardMaterial({map, roughness: .92, metalness: 0, ...extra});
-      if (extra.normalMap) mat.normalScale = new T.Vector2(.5, .5);
-      return mat;
-    }
-    const {roughness, metalness, ...rest} = extra; return new T.MeshLambertMaterial({map, ...rest});
-  };
-  const mesh = (geo, mat, parent) => { const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  const layers = {};
-  // a gold outline round the layer the words are about
-  const outline = (geo, parent) => { const o = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({color: 0xe8a838, transparent: true, opacity: 0, depthTest: false}));
-    o.renderOrder = 10; o.visible = false; parent.add(o); parent.userData.edge = o; return o; };
-  const layer = (key, y0) => { const g = new T.Group(); g.userData = {key, y0}; scene.add(g); layers[key] = g; return g; };
-
-  // the ground: farmland on top, soil on the cut faces
-  const gnd = layer("gnd", 0);
-  const soilMat = std(soil), fieldMat = std(fields);
-  mesh(new T.BoxGeometry(64, 4, L), [soilMat, soilMat, fieldMat, std(null, {color: 0x2b2118}), soilMat, soilMat], gnd).position.y = -2;
-  const clearMat = std(cleared, {transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2});
-  const clr = mesh(new T.PlaneGeometry(40, L), clearMat, gnd); clr.rotation.x = -Math.PI / 2; clr.position.y = .02; clr.castShadow = false;
-
-  // the embankment: a trapezium of compacted earth, 38 m at the foot, 30 m on top
-  const emb = layer("emb", 0);
-  const shp = new T.Shape(); shp.moveTo(-19, 0); shp.lineTo(19, 0); shp.lineTo(15, 3.2); shp.lineTo(-15, 3.2); shp.closePath();
-  const eg = new T.ExtrudeGeometry(shp, {depth: L, bevelEnabled: false}); eg.translate(0, 0, -HL);
-  mesh(eg, [std(embCap), std(embSide)], emb);
-  outline(eg, emb);
-
-  // granular sub-base, wet mix macadam, dense bituminous macadam, bituminous concrete (thicknesses exaggerated)
-  const slab = (key, w, h, y0, side, top, normalMap) => {
-    const g = layer(key, y0), m = std(side), t = top ? std(top, {normalMap: normalMap}) : m;
-    const box = new T.BoxGeometry(w, h, L);
-    mesh(box, [m, m, t, m, m, m], g).position.y = y0 + h / 2;
-    outline(box, g).position.y = y0 + h / 2;
-    g.userData.h = h; g.userData.w = w;
-    if (normalMap) g.userData.normalMap = normalMap;
-    return g;
-  };
-  slab("gsb", 30, .9, 3.2, solid("#b9ad92", 29, 3200, .2, 2.6, 4, 1));
-  slab("wmm", 29.2, .8, 4.1, solid("#8f8c85", 31, 3400, .24, 2.8, 4, 1));
-  slab("dbm", 28.6, .6, 4.9, solid("#44474d", 37, 3000, .16, 2, 4, 1));
-  const bc = slab("bc", 28, .45, 5.5, solid("#25282d", 41, 2600, .12, 1.8, 4, 1), asphaltTop, asphaltNormal);
-  emb.userData.w = 38; emb.userData.h = 3.2; gnd.userData.w = 64; gnd.userData.h = 4;
-
-  // on the asphalt: crash barriers and a few cars, clipped where the block is cut
-  const top = 5.95, clip = [new T.Plane(new T.Vector3(0, 0, -1), HL), new T.Plane(new T.Vector3(0, 0, 1), HL)];
-  mesh(new T.BoxGeometry(.4, .9, L), std(null, {color: 0xa7adb5}), bc).position.set(0, top + .45, 0);
-  [-13.75, 13.75].forEach(x => mesh(new T.BoxGeometry(.18, .7, L), std(null, {color: 0xb9c0c8, metalness: .5, roughness: .45}), bc).position.set(x, top + .45, 0));
-  const cars = [], paint = [0xf1f1ee, 0xd23b2f, 0x2f5fa8, 0xf2c14e, 0x9aa3ad, 0x2a3440];
-  const glass = std(null, {color: 0x1b2430, roughness: .25, metalness: .4, clippingPlanes: clip, clipShadows: true});
-  [[3.1, 1, 0, 7.5], [6.9, 1, 11, 9.5], [10.6, 1, 23, 6.5], [-3.1, -1, 4, 8.5], [-6.9, -1, 17, 7], [-10.6, -1, 29, 10]].forEach(([x, dir, z0, v], k) => {
-    const car = new T.Group(), body = std(null, {color: paint[k], roughness: .45, metalness: .35, clippingPlanes: clip, clipShadows: true});
-    mesh(new T.BoxGeometry(1.9, .7, 4.3), body, car).position.y = .55;
-    mesh(new T.BoxGeometry(1.7, .62, 2.3), glass, car).position.set(0, 1.18, -.25);
-    car.position.set(x, top, 0); car.userData = {dir, z0, v}; bc.add(car); cars.push(car);
-  });
-
-  // a soft shadow under the floating block
-  const floorMat = new T.ShadowMaterial({opacity: .34}), floor = new T.Mesh(new T.PlaneGeometry(400, 400), floorMat);
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -4.05; floor.receiveShadow = true; if (!opt.soft) scene.add(floor);
-
-  // ---------- light ----------
-  scene.add(new T.HemisphereLight(0xdde6ff, 0x1a1f28, .62));
-  const sun = new T.DirectionalLight(0xfff0da, 1.25); sun.position.set(-34, 70, 46); sun.castShadow = true;
-  const sc = sun.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 50; sc.bottom = -50; sc.near = 10; sc.far = 200;
-  sun.shadow.mapSize.set(opt.small ? 1024 : 2048, opt.small ? 1024 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; scene.add(sun);
-  const rim = new T.DirectionalLight(0x9fb6ff, .35); rim.position.set(50, 30, -60); scene.add(rim);
-
-  // ---------- the story, as a function of scroll ----------
-  const ORDER = ["bc", "dbm", "wmm", "gsb", "emb"];           // taken off top first
-  const LIFT = {bc: 16.5, dbm: 13.2, wmm: 10, gsb: 6.9, emb: 3.6};
-  const DROP = {emb: [.64, .035], gsb: [.675, .025], wmm: [.70, .025], dbm: [.73, .03], bc: [.765, .03]};
-  const clamp = v => Math.max(0, Math.min(1, v));
-
-  // Enhanced easing: spring-based for explode, smooth for rebuild
-  const easeSpring = v => {
-    const c4 = (2 * Math.PI) / 3;
-    return v === 0 ? 0 : v === 1 ? 1 : Math.pow(2, -10 * v) * Math.sin((v * 10 - 0.75) * c4) + 1;
-  };
-  const easeOutExpo = v => v === 1 ? 1 : 1 - Math.pow(2, -10 * v);
-  const easeOutCirc = v => Math.sqrt(1 - Math.pow(v - 1, 2));
-  const easeOutBack = v => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
-  const easeInOutCubic = v => v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2, ease = easeInOutCubic;
-
-  // Layer-specific spring configs for staggered, natural feel
-  const SPRING_CONFIG = {
-    bc: { stiffness: 180, damping: 18, mass: 1 },      // asphalt - light, snappy
-    dbm: { stiffness: 160, damping: 20, mass: 1.2 },   // binder - slightly heavier
-    wmm: { stiffness: 140, damping: 22, mass: 1.5 },   // base - more mass
-    gsb: { stiffness: 120, damping: 24, mass: 1.8 },   // sub-base - heavy
-    emb: { stiffness: 100, damping: 26, mass: 2.2 }    // embankment - heaviest, slowest
-  };
-
-  // Spring simulation for each layer's explode
-  const springProgress = (k, p) => {
-    const key = ORDER[k];
-    const cfg = SPRING_CONFIG[key];
-    const t = clamp((p - (E0 + k * ESTEP)) / EDUR);
-    if (t <= 0) return 0;
-    if (t >= 1) return 1;
-    // Underdamped spring with a slight overshoot, timed so it settles across the whole window (about half a
-    // screen of scrolling per layer): heavier layers swing less
-    const omega = Math.sqrt(cfg.stiffness / cfg.mass);
-    const zeta = cfg.damping / (2 * Math.sqrt(cfg.stiffness * cfg.mass)), wd = omega * Math.sqrt(1 - zeta * zeta);
-    const s = t * 2.5 / (zeta * omega);
-    const x = 1 - Math.exp(-zeta * omega * s) * (Math.cos(wd * s) + (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * s));
-    return Math.max(0, x);
-  };
-
-  const E0 = .06, ESTEP = .1, EDUR = .1, R0 = .56, B0 = .60;          // each layer comes off as the words turn to it
-  const explodeOf = (k, p) => springProgress(k, p);  // use spring-based progress
-  const mats = key => { const out = []; layers[key].traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!out.includes(m)) out.push(m); }); }); return out; };
-  const LM = {}; ORDER.forEach(k => { LM[k] = mats(k); LM[k].forEach(m => { m.transparent = true; }); });
-  const setOpacity = (key, a) => { layers[key].visible = a > .004; LM[key].forEach(m => { m.opacity = a; m.depthWrite = a > .98; }); };
-
-  // each layer's own colours, so it can be dimmed while another is being described and lit while it is
-  ORDER.forEach(k => LM[k].forEach(m => { m.userData.c0 = m.color.clone(); }));
-  const GOLD = new T.Color(0xe8a838), BLACK = new T.Color(0), GLOW = new T.Color();
-  const bounce = v => { const n = 7.5625, d = 2.75;               // lands, then settles with two small bounces
-    return v < 1 / d ? n * v * v : v < 2 / d ? n * (v -= 1.5 / d) * v + .75 : v < 2.5 / d ? n * (v -= 2.25 / d) * v + .9375 : n * (v -= 2.625 / d) * v + .984375; };
-  // how much the words are about layer k at p: in as its turn starts, out as the next one's does
-  const focusOf = (k, p) => p >= R0 ? 0 : clamp((p - (E0 + k * ESTEP)) / .02) * (k === 4 ? 1 - clamp((p - R0 + .03) / .03) : 1 - clamp((p - (E0 + (k + 1) * ESTEP)) / .02));
-  const explaining = p => clamp((p - E0) / .03) * (1 - clamp((p - R0 + .03) / .03));
-
-  function pose(p){
-    // layer lifts, opacities, rotation, spread and growth
-    const ex = explaining(p);
-    ORDER.forEach((key, k) => {
-      const g = layers[key], f = focusOf(k, p); let lift = 0, a = 1, sy = 1, w = 1, rx = 0, rz = 0, spread = 1;
-      const explodeProg = explodeOf(k, p);
-      const isExploding = p < R0 && explodeProg > 0;
-
-      if (p < R0) {
-        const e = explodeProg;  // already sprung: easing it again made it snap
-        lift = LIFT[key] * e + 1.4 * ease(f);
-
-        // Add subtle rotation and horizontal spread during explode for more dynamic feel
-        if (isExploding) {
-          const rotIntensity = explodeProg * (1 - explodeProg) * 4;  // peaks in middle of explode
-          // Each layer gets a slight unique rotation based on its position in the stack
-          const layerOffset = k * 0.15;
-          rx = Math.sin(explodeProg * Math.PI + layerOffset) * 0.02 * rotIntensity;  // slight X rotation
-          rz = Math.cos(explodeProg * Math.PI + layerOffset) * 0.015 * rotIntensity;  // slight Z rotation
-
-          // Horizontal spread - layers slightly separate laterally
-          const spreadIntensity = explodeProg * (1 - explodeProg) * 2;
-          spread = 1 + spreadIntensity * 0.02;
-
-          // Scale slightly on X/Z during explode for "breathing" effect
-          const scalePulse = 1 + Math.sin(explodeProg * Math.PI) * 0.01;
-          g.scale.x = spread * scalePulse;
-          g.scale.z = spread * scalePulse;
-        }
-      } else if (p < B0){
-        const r = ease((p - R0) / (B0 - R0)); lift = LIFT[key] + 22 * r; a = w = 1 - r;
-        g.scale.x = 1; g.scale.z = 1; g.rotation.x = 0; g.rotation.z = 0;
-      } else {
-        const [s, d] = DROP[key], r = clamp((p - s) / d), b = easeOutBack(r);  // use back easing for settle
-        // the embankment grows up out of the ground; each layer on it fades in high up, then drops into place and settles
-        if (key === "emb"){ sy = Math.max(.001, b); a = b > 0 ? 1 : 0; }
-        else {
-          lift = 7 * (1 - bounce(r));
-          a = Math.min(1, r * 4);
-          w = b;
-        }
-        g.scale.x = 1; g.scale.z = 1; g.rotation.x = 0; g.rotation.z = 0;
-      }
-
-      if (p < R0 && !isExploding) {
-        g.scale.x = 1; g.scale.z = 1; g.rotation.x = 0; g.rotation.z = 0;
-      }
-
-      g.position.y = lift;
-      g.scale.y = sy;
-      g.userData.pw = w;
-      setOpacity(key, a);
-
-      // Apply rotation
-      g.rotation.x = rx;
-      g.rotation.z = rz;
-
-      // the layer being described is lit and outlined; the others step back
-      const dim = 1 - .32 * ex * (1 - f);
-      LM[key].forEach(m => {
-        if (!m.userData.c0) return;
-        m.color.copy(m.userData.c0).lerp(BLACK, 1 - dim);
-        if (m.emissive) m.emissive.copy(GOLD).multiplyScalar(.12 * f);
-
-        // Add subtle emissive glow to edges during explode
-        if (isExploding && f > 0.3) {
-          const glowIntensity = f * explodeProg * 0.08;
-          if (m.emissive) m.emissive.add(GLOW.copy(GOLD).multiplyScalar(glowIntensity));
-        }
-      });
-
-      // Enhanced edge outline with pulse during focus
-      const e = g.userData.edge;
-      e.visible = f > .01 && a > .5;
-      const edgePulse = isExploding && f > 0.5 ? 1 + Math.sin(explodeProg * Math.PI * 4) * 0.15 : 1;
-      e.material.opacity = .95 * f * edgePulse;
-      if (isExploding && f > 0.5) {
-        e.material.color.copy(GOLD);
-      }
-    });
-    clearMat.opacity = p < B0 ? 0 : ease(clamp((p - .605) / .035));
-    clr.visible = clearMat.opacity > .004;
-    // dust: while the earth layers (sub-base, embankment) come off, and while earthwork goes back on
-    if (dust){
-      const d = Math.max(Math.sin(Math.PI * clamp((p - (E0 + 3 * ESTEP)) / (2 * ESTEP + .04))), Math.sin(Math.PI * clamp((p - .64) / .085)));
-      dust.visible = d > .02;
-      dust.material.uniforms.uProgress.value = d;
-      // Add time-based animation to dust
-      dust.material.uniforms.uTime.value = performance.now() * 0.001;
-    }
-  }
-  // dust thrown up by the earthwork: a few hundred soft specks that drift around the embankment
-  // Enhanced: multiple particle layers with different behaviors for more depth
-  const dust = opt.soft ? null : (() => {
-    const n = opt.small ? 220 : 420, r = rng(42);
-    const pos = new Float32Array(n * 3), size = new Float32Array(n), alpha = new Float32Array(n), vel = new Float32Array(n * 3), phase = new Float32Array(n), layer = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      pos[i * 3] = (r() - .5) * 46;
-      pos[i * 3 + 1] = r() * 9;
-      pos[i * 3 + 2] = (r() - .5) * L;
-      size[i] = .15 + r() * .65;
-      alpha[i] = .15 + r() * .55;
-      // Random velocity for each particle
-      vel[i * 3] = (r() - .5) * .8;
-      vel[i * 3 + 1] = r() * .6 + .2;
-      vel[i * 3 + 2] = (r() - .5) * .8;
-      // Phase offset for varied animation
-      phase[i] = r() * Math.PI * 2;
-      // Layer: 0 = fine dust, 1 = medium, 2 = larger debris
-      layer[i] = Math.floor(r() * 3);
-    }
-    const geo = new T.BufferGeometry();
-    geo.setAttribute("position", new T.BufferAttribute(pos, 3));
-    geo.setAttribute("aSize", new T.BufferAttribute(size, 1));
-    geo.setAttribute("aAlpha", new T.BufferAttribute(alpha, 1));
-    geo.setAttribute("aVel", new T.BufferAttribute(vel, 3));
-    geo.setAttribute("aPhase", new T.BufferAttribute(phase, 1));
-    geo.setAttribute("aLayer", new T.BufferAttribute(layer, 1));
-
-    const mat = new T.ShaderMaterial({
-      transparent: true, depthWrite: false,
-      uniforms: {
-        uTime: {value: 0},
-        uProgress: {value: 0},
-        uColorFine: {value: new T.Color("#d4b896")},
-        uColorMedium: {value: new T.Color("#c99a6a")},
-        uColorCoarse: {value: new T.Color("#a67c4a")}
-      },
-      vertexShader: `attribute float aSize; attribute float aAlpha; attribute vec3 aVel; attribute float aPhase; attribute float aLayer;
-        uniform float uTime; uniform float uProgress; varying float vA; varying float vLayer;
-        void main(){
-          vec3 q = position;
-          float t = uTime * (0.5 + aLayer * 0.3);
-          // Vertical oscillation with phase offset
-          q.y += sin(t * 1.2 + aPhase) * 1.5 * aVel.y;
-          // Horizontal drift with turbulence
-          q.x += sin(t * 0.7 + aPhase * 1.3 + position.z * 0.15) * 1.2 * aVel.x;
-          q.z += cos(t * 0.5 + aPhase * 0.9 + position.x * 0.12) * 1.2 * aVel.z;
-          // Layer-specific scale
-          float layerScale = mix(0.6, 1.4, aLayer / 2.0);
-          vec4 mv = modelViewMatrix * vec4(q, 1.0);
-          gl_PointSize = aSize * layerScale * (600.0 / -mv.z);
-          vA = aAlpha * uProgress * (1.0 - aLayer * 0.2);  // finer dust more transparent
-          vLayer = aLayer;
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: `uniform vec3 uColorFine; uniform vec3 uColorMedium; uniform vec3 uColorCoarse; varying float vA; varying float vLayer;
-        void main(){
-          float d = length(gl_PointCoord - vec2(0.5));
-          vec3 color = mix(uColorFine, uColorMedium, smoothstep(0.5, 1.0, vLayer));
-          color = mix(color, uColorCoarse, smoothstep(1.5, 2.0, vLayer));
-          float alpha = smoothstep(0.5, 0.05, d) * vA;
-          // Add subtle glow to center
-          alpha *= 1.0 + (1.0 - d) * 0.5;
-          gl_FragColor = vec4(color, alpha);
-        }`});
-    const pts = new T.Points(geo, mat); pts.visible = false; pts.renderOrder = 5; scene.add(pts); return pts;
-  })();
-
-  // camera: assembled, exploded, rebuilt, then straight down like the satellite
-  // --- enhanced: cinematic camera choreography with 5 phases + subtle dynamic movements ---
-  const V = (az, el, r, ty) => ({az, el, r, ty});
-  const lerpV = (a, b, t) => ({az: a.az + (b.az - a.az) * t, el: a.el + (b.el - a.el) * t, r: a.r + (b.r - a.r) * t, ty: a.ty + (b.ty - a.ty) * t});
-
-  // Phase 1: Establishing aerial (0-0.15)
-  // Phase 2: Descent & layer separation (0.15-0.40)
-  // Phase 3: Layer reveal with labels (0.40-0.56)
-  // Phase 4: Reconstruction (0.56-0.86)
-  // Phase 5: Orbital/satellite view (0.86-1.0)
-
-  const CAM_START = V(36, 24, 40, 2.4);       // wide aerial, golden hour
-  const CAM_EXPLODE = V(30, 15, 47, 9.8);     // close, layers separating
-  const CAM_LABELS = V(25, 18, 45, 8.0);      // slightly higher for label reading
-  const CAM_REBUILD = V(36, 24, 40, 2.4);     // back to assembled
-  const CAM_TOP = V(0, 84, 37, 3);            // nadir, satellite view
-
-  // Micro-movements for organic feel
-  const microDrift = (p, freq, amp) => Math.sin(p * Math.PI * freq) * amp;
-
-  function view(p){
-    // every extra movement is shaped by env(), which is 0 at both ends of its phase, so the camera never jumps between phases
-    const env = t => Math.sin(Math.PI * clamp(t));
-    let v;
-    if (p < 0.15) {
-      // Phase 1: Establishing shot - slow aerial drift with subtle parallax
-      const u = p / 0.15, t = easeOutExpo(clamp(u));
-      v = lerpV(CAM_START, V(40, 22, 42, 3.0), t);
-      v.az += microDrift(p, 2, 1.5) * env(u);
-      v.el += microDrift(p, 1.5, 0.8) * env(u);
-    } else if (p < 0.40) {
-      // Phase 2: Descent toward ground, layers separating, with a little shake while they come off
-      const u = (p - 0.15) / 0.25, t = easeOutCirc(clamp(u));
-      v = lerpV(V(40, 22, 42, 3.0), CAM_EXPLODE, t);
-      const shake = env((u - 0.3) / 0.7);
-      v.az += microDrift(p * 3, 4, 0.8 * shake);
-      v.el += microDrift(p * 2.5, 3, 0.5 * shake);
-      v.r *= 1 + shake * 0.05;  // slight zoom punch
-    } else if (p < 0.56) {
-      // Phase 3: Layer reveal - eases across to the reading view, then holds with gentle breathing
-      const u = (p - 0.40) / 0.16;
-      v = lerpV(CAM_EXPLODE, CAM_LABELS, ease(clamp(u / 0.4)));
-      v.r += microDrift(p, 3, 0.3) * env(u);
-      v.ty += microDrift(p, 4, 0.15) * env(u);
-    } else if (p < 0.86) {
-      // Phase 4: Reconstruction - pull back to assembled view with momentum and a slight push in
-      const t = easeOutExpo(clamp((p - 0.56) / 0.30));
-      v = lerpV(CAM_LABELS, CAM_REBUILD, t);
-      v.r *= 1 - env((t - 0.7) / 0.3) * 0.08;
-    } else {
-      // Phase 5: Orbital - swing to nadir: tilts down quickly, turns more slowly
-      const t = easeInOutCubic(clamp((p - 0.86) / 0.14));
-      v = lerpV(CAM_REBUILD, CAM_TOP, t);
-      v.el = CAM_REBUILD.el + (CAM_TOP.el - CAM_REBUILD.el) * easeOutCirc(t);
-    }
-    return v;
-  }
-
-  let W = 1, H = 1;
-  const target = new T.Vector3(), tmp = new T.Vector3(), tmp2 = new T.Vector3();
-  const corners = [];                                   // the ground block's eight corners: the widest part of the model
-  [-32, 32].forEach(x => [-4, 0].forEach(y => [-HL, HL].forEach(z => corners.push(new T.Vector3(x, y, z)))));
-  const onScreen = v => { tmp.copy(v).project(camera); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; };
-  function spanX(){ let a = Infinity, b = -Infinity; corners.forEach(c => { const x = onScreen(c)[0]; a = Math.min(a, x); b = Math.max(b, x); }); return [a, b]; }
-  // the lowest point on screen (px, down) of the block's underside between x = xa and xb: the outline of its bottom face
-  function lowAt(xa, xb, soft){
-    const q = [0, 1, 5, 4].map(i => onScreen(corners[i]));          // bottom corners, in order around the face
-    let low = -Infinity;
-    q.forEach((a, i) => { const b = q[(i + 1) % 4];
-      if (a[0] >= xa && a[0] <= xb) low = Math.max(low, a[1]);
-      [xa, xb].forEach(x => { if (a[0] !== b[0] && (x - a[0]) * (x - b[0]) <= 0) low = Math.max(low, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); });
-    });
-    // soft: past its ends the underside counts as rising steeply away, so a block sliding out of the range eases the
-    // limit off instead of dropping it all at once
-    if (soft){ const lo = q.reduce((m, v) => v[0] < m[0] ? v : m), hi = q.reduce((m, v) => v[0] > m[0] ? v : m);
-      if (xb < lo[0]) low = Math.max(low, lo[1] - 3 * (lo[0] - xb));
-      if (xa > hi[0]) low = Math.max(low, hi[1] - 3 * (xa - hi[0])); }
-    return low;
-  }
-  // the highest point on screen of the model: the top of each layer (and of the cars on the asphalt). A layer on its way
-  // out or in counts for less (pw), as if sinking to the ground, so the answer glides instead of jumping as layers come and go
-  function topY(){
-    let top = Infinity;
-    ["gnd", ...ORDER].forEach(key => { const g = layers[key], u = g.userData, a = key === "gnd" ? 1 : u.pw;
-      const y = key === "gnd" ? 0 : a * ((u.y0 + u.h) * g.scale.y + g.position.y + (key === "bc" ? 1.6 : 0));
-      [-u.w / 2, u.w / 2].forEach(x => [-HL, HL].forEach(z => { top = Math.min(top, onScreen(tmp2.set(x, y, z))[1]); })); });
-    return top;
-  }
-  // the camera at distance d, looking at the stack, then slid sx px right and sy px down on screen
-  function aim(v, az, el, d, sx, sy){
-    target.set(0, v.ty, 0);
-    camera.position.set(Math.sin(az) * Math.cos(el) * d, v.ty + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
-    camera.up.set(0, 1, 0); if (v.el > 80) camera.up.set(-Math.sin(az), 0, -Math.cos(az));
-    camera.lookAt(target);
-    if (sx || sy){ const wpp = 2 * d * Math.tan(camera.fov * Math.PI / 360) / H; camera.updateMatrixWorld();
-      const right = tmp.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(-sx * wpp);
-      const up = tmp2.setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar(sy * wpp);
-      camera.position.add(right).add(up); target.add(right).add(up); camera.lookAt(target); }
-    camera.updateMatrixWorld();
-  }
-  function place(p, t){
-    const v = view(p), top = clamp((p - .86) / .1), sway = (1 - top) * 3.5 * Math.sin(t * .3);
-    floorMat.opacity = .34 * (1 - top);
-    const az = (v.az + sway) * Math.PI / 180, el = v.el * Math.PI / 180, aspect = W / H;
-    // back far enough that a sphere of radius v.r fits the screen both ways
-    const vf = Math.tan(camera.fov * Math.PI / 360), hf = vf * aspect;
-    let d = 1.08 * v.r / Math.min(vf, hf) * (opt.zoom ? opt.zoom(p) : 1);
-    // shift on screen (px): to the right at the start, beside the title; up on phones, clear of the caption
-    let sx = opt.shiftX ? opt.shiftX(p) : 0, sy = opt.shiftY ? opt.shiftY(p) : 0;
-    aim(v, az, el, d, sx, sy);
-    // band = [left, right, weight]: move back and across until the whole block sits between left and right (px), weighted
-    const band = opt.band ? opt.band(p) : null;
-    if (band && band[2] > 0 && band[1] - band[0] > 40){
-      const d0 = d, s0 = sx;
-      for (let i = 0; i < 3; i++){
-        const [x0, x1] = spanX();
-        if (x0 >= band[0] - .5 && x1 <= band[1] + .5) break;
-        const k = Math.max(1, (x1 - x0) / (band[1] - band[0])), c = W / 2 + sx;     // backing off shrinks it about c
-        const n0 = c + (x0 - c) / k, n1 = c + (x1 - c) / k;
-        d *= k; sx += n0 < band[0] ? band[0] - n0 : n1 > band[1] ? band[1] - n1 : 0;
-        aim(v, az, el, d, sx, sy);
-      }
-      if (band[2] < 1){ d = d0 + (d - d0) * band[2]; sx = s0 + (sx - s0) * band[2]; aim(v, az, el, d, sx, sy); }
-    }
-    // avoid = [left, right, bottom, ceiling, weight] (px): keep the block's underside above `bottom` wherever it is between left
-    // and right (the words in the corner): lift it, and if its top would pass `ceiling`, shrink it as well
-    const av = opt.avoid ? opt.avoid(p) : null;
-    if (av && av[4] > 0){
-      const d0 = d, s0 = sy;
-      for (let i = 0; i < 4; i++){
-        const low = lowAt(av[0], av[1], true);
-        if (low <= av[2] + .5) break;
-        const top = topY();
-        if (top - (low - av[2]) >= av[3]) sy -= low - av[2];
-        else { const k = Math.max(1, (low - top) / Math.max(20, av[2] - av[3])), c = H / 2 + sy;      // shrinking moves it about c
-          d *= k; sy -= c + (top - c) / k - av[3]; }
-        aim(v, az, el, d, sx, sy);
-      }
-      if (av[4] < 1){ d = d0 + (d - d0) * av[4]; sy = s0 + (sy - s0) * av[4]; aim(v, az, el, d, sx, sy); }
-    }
-  }
-
-  function frame(p, t){
-    pose(p);
-    if (dust) dust.material.uniforms.uTime.value = t;
-    cars.forEach(c => { const {dir, z0, v} = c.userData, span = L + 10; c.position.z = dir * ((((z0 + v * t) % span) + span) % span - span / 2); c.rotation.y = dir > 0 ? 0 : Math.PI; });
-    place(p, t);
-    renderer.render(scene, camera);
-  }
-  function resize(w, h, dpr){ W = Math.max(1, w); H = Math.max(1, h); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); }
-  // where each layer's label points: the right-hand edge of the layer, halfway up, as seen now
-  function anchors(){
-    const out = {};
-    ["bc", "dbm", "wmm", "gsb", "emb", "gnd"].forEach(key => {
-      const g = layers[key], u = g.userData, yMid = (key === "gnd" ? -2 : key === "emb" ? 1.6 : u.y0 + u.h / 2) + g.position.y;
-      let best = null;
-      [-HL, 0, HL].forEach(z => { tmp.set(u.w / 2 - (key === "emb" ? 2 : 0), yMid, z).project(camera); const x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H; if (!best || x > best.x) best = {x, y}; });
-      out[key] = best;
-    });
-    return out;
-  }
-  function lower(){                                 // drop the shadows (the costliest part) when frames come too slowly
-    if (!renderer.shadowMap.enabled) return false;
-    renderer.shadowMap.enabled = false; scene.remove(floor);
-    scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); });
-    return true;
-  }
-  // the ground block's box on screen at p (left, right, top, bottom px), without drawing it: for checking that nothing jumps
-  const span = p => { pose(p); place(p, 0); const s = corners.map(onScreen), xs = s.map(c => c[0]), ys = s.map(c => c[1]);
-    return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; };
-  // hand every shader to the GPU without drawing: it compiles them while the page gets on, so the first frame waits less
-  const warm = () => { pose(0); place(0, 0); renderer.compile(scene, camera); };
-  return {resize, frame, anchors, lower, explodeOf, ORDER, spanX, span, lowAt, topY, warm};
 }
 // the layers, top to bottom, and the stage the tool reads while each one is the top layer
 const LAYERS = [
@@ -2796,27 +2278,43 @@ const needThree = () => threeP || (threeP = window.THREE ? Promise.resolve() : n
 }));
 function startIntro(){
   if (I3.sc || I3.mode) return;                                   // running already, waiting for a scroll, or not possible here
-  if ($("#home").hidden){ I3.pending = true; return; }          // opened on a highway page: build it when someone comes home
+  // opened on another page (at first run the home page is not hidden yet, so the address says so): build it when someone comes home
+  const elsewhere = !I3.ran && (DEEP || !!parseCompare(location.hash.slice(1))); I3.ran = true;
+  if ($("#home").hidden || elsewhere){ I3.pending = true; return; }
   I3.pending = false;
   const sec = $("#intro");
   // the same content as lists: read out by screen readers, and shown when there is no 3D
   $("#i3static").innerHTML = `<h3>The layers, top to bottom</h3><ol>${LAYERS.map(l => `<li><i style="background:${STAGES[l.stage].c}"></i><b>${l.name}</b><p>${nb(l.what + " " + l.space)}</p></li>`).join("")}</ol>
     <h3>What the satellite sees as it is built</h3><ol>${BUILD.map(([, s, t, x]) => `<li><i style="background:${STAGES[s].c}"></i><b>${t}</b><p>${nb(x)}</p></li>`).join("")}</ol>`;
-  try {
-    const probe = document.createElement("canvas"), gl = probe.getContext("webgl2") || probe.getContext("webgl");
-    if (!gl) throw new Error("no WebGL");
-    // no usable GPU (WebGL drawn in software): start on the plainest setting
-    const dbg = gl.getExtension("WEBGL_debug_renderer_info"), gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) I3.q = 0;
-    const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
-  } catch (err){ i3None(); return; }
   I3.mode = REDUCE ? "still" : "motion";
   if (REDUCE){ sec.classList.add("i3-still"); $("#i3static").classList.remove("sr-only"); }
-  // drawn in software, every frame holds the page up while it is drawn: there the scene waits until someone scrolls
-  if (I3.q === 0 && I3.mode === "motion" && !scrollY){
-    const go = () => { removeEventListener("scroll", go); i3Build(); };
-    addEventListener("scroll", go, {passive: true});
-  } else i3Build();
+  gpuName().then(gpu => {
+    if (gpu === null){ i3None(); return; }                          // no WebGL here: the lists
+    // no usable GPU (WebGL drawn in software): the plainest setting. There every frame holds the page up while it is drawn,
+    // so the scene waits until someone scrolls
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) I3.q = 0;
+    if (I3.q === 0 && I3.mode === "motion" && !scrollY){
+      const go = () => { removeEventListener("scroll", go); i3Build(); };
+      addEventListener("scroll", go, {passive: true});
+    } else i3Build();
+  });
+}
+// The graphics card's name, or null without WebGL. The first WebGL context of a visit can take a third of a second to make,
+// so it is asked for in a worker, where nothing waits for it; browsers that can't do that are asked on the page.
+function gpuName(){
+  const ask = c => { const g = c.getContext("webgl2") || c.getContext("webgl"); if (!g) return null;
+    const d = g.getExtension("WEBGL_debug_renderer_info"), n = d ? String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)) : "";
+    const l = g.getExtension("WEBGL_lose_context"); if (l) l.loseContext(); return n; };
+  const here = () => { try { return ask(document.createElement("canvas")); } catch (e){ return null; } };
+  return new Promise(ok => {
+    let w = null, url = "", over = false;
+    const end = v => { if (over) return; over = true; if (w) w.terminate(); if (url) URL.revokeObjectURL(url); ok(typeof v === "string" ? v : here()); };
+    try {
+      if (!window.Worker || !window.OffscreenCanvas) throw 0;
+      url = URL.createObjectURL(new Blob([`const ask=${ask};let r=null;try{r=ask(new OffscreenCanvas(1,1))}catch(e){}postMessage(r)`], {type: "text/javascript"}));
+      w = new Worker(url); w.onmessage = e => end(e.data); w.onerror = () => end(null); setTimeout(() => end(null), 4000);
+    } catch (e){ end(null); }
+  });
 }
 function i3None(){ I3.mode = "none"; $("#intro").classList.remove("i3-still"); $("#intro").classList.add("i3-none"); $("#i3static").classList.remove("sr-only"); }
 // building the scene holds the page up for a moment (making the WebGL context, sending ~600 shapes to the GPU), so it happens
@@ -2826,9 +2324,9 @@ function i3Build(){ const p3 = needThree();
   const go = () => p3.then(i3Make, i3None);
   const when = () => { if (performance.now() - i3Scrolled < 350) return setTimeout(when, 200);
     if ("requestIdleCallback" in window) requestIdleCallback(go, {timeout: 900}); else setTimeout(go, 200); };
-  if (document.readyState === "complete") when(); else addEventListener("load", () => setTimeout(when, 120), {once: true}); }          // (if three.js cannot be fetched: the lists)
-function i3Make(){
-  if (I3.sc || I3.mode === "none") return;
+  whenUp(() => setTimeout(when, 120)); }          // (if three.js cannot be fetched: the lists)
+async function i3Make(){
+  if (I3.sc || I3.making || I3.mode === "none") return;
   if ($("#home").hidden){ I3.pending = true; return; }          // on a highway page just now: build it when someone comes home
   I3.pending = false;
   const sec = $("#intro"), I = () => I3.mode === "still" ? 0 : I3.p;
@@ -2836,14 +2334,16 @@ function i3Make(){
     const e = p => easeIO(clamp01(p / .08));                                                      // from beside the title into the story
     const words = p => easeIO(clamp01((p - .03) / .10));                                          // caption shows during layer reveal
     const lab = p => words(p) * (1 - easeIO(clamp01((p - .56) / .06)));                            // labels show during layer reveal (until 0.56)
-    I3.sc = makeDiorama(window.THREE, $("#i3canvas"), {look: "dusk", still: I3.mode === "still", labels: $("#dlabels"), avoid: ".lead, .i3-top", onPick: k => sceneFocus(k)});
-  } catch (err){ i3None(); return; }
+    I3.making = true;
+    // a rest between steps: the page gets to draw and respond, and nothing is built while someone is scrolling
+    const breath = async () => { do await new Promise(r => setTimeout(r, performance.now() - i3Scrolled < 180 ? 120 : 0)); while (performance.now() - i3Scrolled < 180); };
+    const sc = await makeDiorama(window.THREE, $("#i3canvas"), {breath, look: "dusk", still: I3.mode === "still", labels: $("#dlabels"), avoid: ".lead, .i3-top", onPick: k => sceneFocus(k)});
+    await breath(); I3.sc = sc; i3Size(); await breath(); await sc.prime();
+  } catch (err){ I3.sc = null; i3None(); return; } finally { I3.making = false; }
   $("#i3labels").innerHTML = LAYERS.map(l => `<div class="i3-lab"><b><span class="i3-full">${l.name}</span><span class="i3-short">${l.short}</span></b><span class="i3-sp"><i style="background:${STAGES[l.stage].c}"></i>reads as ${STAGES[l.stage].name.toLowerCase()}</span></div>`).join("");
   $("#i3stages").innerHTML = [1,2,3,4].map(s => `<span data-s="${s}"><i style="background:${STAGES[s].c}"></i>${STAGES[s].name}</span>`).join("");
-  // the GPU compiles the shaders while the page gets on with other things; the first picture is drawn a moment later,
-  // so starting the scene never holds the page up in one long stretch
-  Promise.resolve(I3.sc.warm()).then(() => setTimeout(() => {
-    i3Size();
+  {
+    i3Measure();
     I3.p = 0;
     i3Draw(I(), 0); I3.dirty = false;
     sec.classList.add("i3-ready"); sceneWire();
@@ -2854,7 +2354,7 @@ function i3Make(){
       else i3Run();
       document.addEventListener("visibilitychange", () => { I3.last = 0; i3Run(); });
     }
-  }, 30));
+  }
 }
 startIntro();
 
@@ -2965,14 +2465,15 @@ function renderPicker(filter = ""){
   const list = HIGHWAYS.filter(h => !f || [h.name, h.from, h.to, h.states, h.authority].join(" ").toLowerCase().includes(f));
   grid.innerHTML = "";
   list.forEach(h => {
-    const ready = !!h.segs, b = document.createElement(ready ? "button" : "div");
-    b.className = "hw";
+    const ready = !!h.segs, b = document.createElement("div");
+    b.className = ready ? "hw ready" : "hw";
     const last = ready ? h.share[h.share.length - 1] : null, done = /^opened/i.test(h.status);
     b.innerHTML = `<div class="art"><svg aria-hidden="true"></svg><span class="pill ${done ? "done" : "live"}"><i></i>${esc(h.status)}</span></div><div class="body">
-      <h3>${esc(h.name)}</h3><p class="route">${esc(h.from)} → ${esc(h.to)}, ${h.length} km, ${esc(h.authority)}</p>` +
-      (ready ? `<div class="minibar" aria-hidden="true">${barHTML(last)}</div><p class="meta"><b>${pct(last[4], h.segs.length)}%</b> paved, of the ${h.segs.length * 2} km tracked, with images to ${pretty(h.periods[h.periods.length - 1])}</p><span class="go">Open the tracker <span>→</span></span>` : `<p class="meta">${esc(h.pending || "")}</p>`) + `</div>`;
+      <h3>${ready ? `<a class="hw-open" href="#${h.id}">${esc(h.name)}</a>` : esc(h.name)}</h3><p class="route">${esc(h.from)} → ${esc(h.to)}, ${h.length} km, ${esc(h.authority)}</p>` +
+      (ready ? `<div class="minibar" aria-hidden="true">${barHTML(last)}</div><p class="meta"><b>${pct(last[4], h.segs.length)}%</b> paved, of the ${h.segs.length * 2} km tracked, with images to ${pretty(h.periods[h.periods.length - 1])}</p><span class="go" aria-hidden="true">Open the tracker <span>→</span></span>` : `<p class="meta">${esc(h.pending || "")}</p>`) + `</div>`;
     if (h.route) drawRoute(b.querySelector(".art svg"), h, {W: 420, H: 150, pad: 20, road: 9.5, card: true});
-    if (ready) b.addEventListener("click", () => openHw(h.id));
+    // a plain click opens it in place; the link still works for a new tab, or to copy its address
+    if (ready) b.querySelector(".hw-open").addEventListener("click", e => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); openHw(h.id); });
     // --- enhanced: compare button ---
     if (ready) {
       const compareBtn = document.createElement("button");
@@ -3038,7 +2539,7 @@ function exDraw(){
   if (!EX || !exPlace || $("#home").hidden) return;
   $(".panel").style.scale = "";                   // measure at full size; fitPinned() below scales it again if needed
   const P = G.periods, n = P.length, A = $("#chA"), B = $("#chB"), S = $("#chS");
-  const W = Math.max(260, widthOf(A) || 520), L = 44, R = W < 420 ? 64 : 76, cw = (W - L - R) / n, x = i => L + (i + .5) * cw;
+  const W = Math.max(260, widthOf(A) || 520), L = 44, R = 78, cw = (W - L - R) / n, x = i => L + (i + .5) * cw;
   const line = (vals, y) => { let d = "", pen = false; vals.forEach((v, i) => { if (v === null){ pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; }); return d; };
   const chart = (svg, vals, lo, hi, extra) => {
     const h = svg.getBoundingClientRect().height || 92, T = 8, Bm = 8, y = v => T + (h - T - Bm) * (hi - v) / (hi - lo);
@@ -3069,6 +2570,8 @@ function exDraw(){
     // make threshold draggable
     let thrDragging = false;
     thrLine.addEventListener("pointerdown", e => { thrDragging = true; e.preventDefault(); });
+    if (exDraw.off) exDraw.off.abort();
+    exDraw.off = new AbortController();
     document.addEventListener("pointermove", e => {
       if (!thrDragging) return;
       const rect = svg.getBoundingClientRect();
@@ -3084,8 +2587,8 @@ function exDraw(){
           else r.style.outline = "";
         }
       });
-    });
-    document.addEventListener("pointerup", () => { if (thrDragging) { thrDragging = false; parts.cells.forEach(r => r.style.outline = ""); } });
+    }, {signal: exDraw.off.signal});
+    document.addEventListener("pointerup", () => { if (thrDragging) { thrDragging = false; parts.cells.forEach(r => r.style.outline = ""); } }, {signal: exDraw.off.signal});
     // the earthwork peak is marked once the line has passed it, beside the peak and clear of the axis labels
     const pk = el("g", {class: "ex-note"}, svg), ptxt = `peak ${EX.peak.toFixed(2)}`, left = x(EX.peakI) - 8 - 6.4 * ptxt.length > L + 4;
     pk.dataset.i = EX.peakI + 1;
@@ -3146,9 +2649,9 @@ function exRender(p){
 if (EX && exPlace){
   $("#learnSub").textContent = `Scroll through six years of one 2 km piece of the ${G.name}, ${EX.where}. Every quarter the tool takes two readings from a fresh satellite image and decides a stage. The photo shows the piece at that stage.`;
   $("#pSizer").innerHTML = Object.values(EX.steps).map(([t, x]) => `<div class="p-step"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("");
-  exDraw();
-  scenes.push({host: $("#home"), el: $("#scene"), fn: exRender});
-  addEventListener("resize", debounce(exDraw, 150));
+  const first = () => { exDraw(); scenes.push({host: $("#home"), el: $("#scene"), fn: exRender}); addEventListener("resize", debounce(exDraw, 150)); };
+  const soon = () => "requestIdleCallback" in window ? requestIdleCallback(first, {timeout: 700}) : setTimeout(first, 60);
+  whenUp(soon);
 } else { $("#learn").hidden = true; }
 
 /* ================= home: the whole road, told as you scroll ================= */
@@ -3244,22 +2747,24 @@ $("#foot1").innerHTML = footHTML();
 /* ================= highway page ================= */
 const view = $("#view"), home = $("#home");
 let bigTween = null;
+// every page is its own step in the history, so Back returns to the home page, at the place it was left
+let homeY = 0; const leaveHome = () => { if (!home.hidden) homeY = scrollY; };
 let H = null, qi = 0, timer = null, routeLines = [], areaX = null, areaW = 0, ovW = 0, rmapW = 0, routeRW = 12, miniCol = null, viewTriggers = [], ovCells = [], selSt = null;
 function killViewTriggers(){ viewTriggers.forEach(t => t.kill()); viewTriggers = []; }
 function openHw(id, push = true){
   const h = HIGHWAYS.find(x => x.id === id && x.segs); if (!h){ goHome(false); return; }
-  H = h; qi = h.periods.length - 1; stop(); closeComparison();
+  leaveHome(); H = h; qi = h.periods.length - 1; stop(); closeComparison();
   document.title = `${h.name} · Expressway Watch`;
   TL.visible = false; tlStop();
-  const show = () => { home.hidden = true; view.hidden = false; if (push) history.replaceState(null, "", "#" + id); scrollTo({top: 0, behavior: "instant"}); renderHw(); };
+  const show = () => { home.hidden = true; view.hidden = false; if (push) history.pushState(null, "", "#" + id); scrollTo({top: 0, behavior: "instant"}); renderHw(); };
   if (anim() && !home.hidden) G_.to(home, {opacity: 0, y: -20, duration: .3, ease: "power2.in", onComplete: () => { G_.set(home, {clearProps: "all"}); show(); }});
   else show();
 }
-function goHome(push = true){
+function goHome(push = true, y = homeY){
   if (bigTween){ bigTween.kill(); bigTween = null; }
   stop(); closeComparison(); killViewTriggers();
   document.title = "Expressway Watch";
-  const show = () => { view.hidden = true; view.innerHTML = ""; H = null; home.hidden = false; if (push) history.replaceState(null, "", location.pathname + location.search); scrollTo({top: 0, behavior: "instant"}); storyQ = -1; storyCh = -1;
+  const show = () => { view.hidden = true; view.innerHTML = ""; H = null; home.hidden = false; if (push) history.pushState(null, "", location.pathname + location.search); scrollTo({top: y, behavior: "instant"}); storyQ = -1; storyCh = -1;
     if (I3.pending) (I3.mode ? i3Build : startIntro)(); else if (I3.sc){ i3Size(); i3Draw(I3.mode === "still" ? 0 : I3.p, I3.t); }
     exDraw(); refreshStory(); onScrollAll(); TL.visible = true; tlSchedule(); if (G_) ScrollTrigger.refresh();
     if (anim()) G_.from(home, {opacity: 0, y: 20, duration: .45, ease: "power3.out", clearProps: "all"}); };
@@ -3414,7 +2919,7 @@ function checksHTML(h){
 function dataHTML(h){
   return `<section class="card" data-reveal><div class="card-head"><h2>Get the data</h2></div>
     <p>Every 2 km piece, every quarter since ${pretty(h.periods[0])}, as a spreadsheet: the stage in each quarter, and when earthwork and paving first showed up.</p>
-    <div class="actions"><button class="btn solid" id="csv">Download CSV</button><a class="btn line" href="${REPO}/tree/main/results">All results on GitHub</a></div>
+    <div class="actions"><button class="btn solid" id="csv">Download CSV</button><a class="btn line" href="${REPO}/tree/main/docs/data">All five roads on GitHub</a></div>
     <p class="hint">In the CSV, an asterisk marks a quarter with no clear satellite image, where the stage from the quarter before is carried forward.</p></section>`;
 }
 async function downloadCSV(h){
@@ -3468,7 +2973,7 @@ function renderHw(){
       <div class="routemap"><svg id="rmap" role="img" aria-label="Map of the route with tracked stretches coloured by stage"></svg></div>
     </div>
   </div></header>
-  <div class="scrub"><div class="inner">
+  <div class="scrub" role="region" aria-label="Timeline"><div class="inner">
     <button class="play" id="play" aria-label="Play the timeline"></button>
     <div class="qlab" id="qlab"></div>
     <div class="track"><div class="ms" aria-hidden="true">${ms}</div><input type="range" id="qr" min="0" max="${P.length - 1}" value="${qi}" aria-label="Quarter"><div class="yrs" aria-hidden="true">${yrs}</div></div>
@@ -3480,7 +2985,7 @@ function renderHw(){
   </main>
   <footer class="inner foot">${footHTML()}</footer>`;
   $("#back").addEventListener("click", () => goHome());
-  $("#brand2").addEventListener("click", e => { e.preventDefault(); goHome(); });
+  $("#brand2").addEventListener("click", e => { e.preventDefault(); goHome(true, 0); });
   if ($("#share")) $("#share").addEventListener("click", () => sharePage(h));
   if ($("#compareHw")) $("#compareHw").addEventListener("click", () => compareFrom(h.id));
   $("#csv").addEventListener("click", () => downloadCSV(h));
@@ -3585,7 +3090,8 @@ function selectStretch(id, first){
     <div class="gridbox" id="mini"></div>${st.note ? `<p class="note">${nb(esc(st.note))}</p>` : ""}`;
   // on a phone the grid is scaled down to fit the card, so its labels are drawn larger to survive the shrink
   const narrow = innerWidth < 700, FS = narrow ? 18 : 11.5;
-  const CW = 15, CHh = narrow ? 18 : 16, Gp = 3, LW = narrow ? 82 : 64, W = LW + P.length * (CW + Gp), HH = segs.length * (CHh + Gp) + (narrow ? 34 : 26);
+  // on a wide screen the boxes grow to fill the card, up to twice their size
+  const Gp = 3, LW = narrow ? 82 : 64, CW = narrow ? 15 : Math.max(15, Math.min(31, Math.floor(widthOf($("#mini")) / P.length - LW / P.length - Gp))), CHh = narrow ? 18 : CW > 22 ? 20 : 16, W = LW + P.length * (CW + Gp), HH = segs.length * (CHh + Gp) + (narrow ? 34 : 26);
   const svg = el("svg", {viewBox: `0 0 ${W} ${HH}`, width: W, height: HH, preserveAspectRatio: "xMinYMin meet", role: "img", "aria-label": `Stage of each 2 km piece of ${st.label} over time`});
   $("#mini").appendChild(svg);
   const cells = [];
@@ -3750,10 +3256,10 @@ function closeComparison(){ if (CMP) killViewTriggers(); cmpStop(); CMP = null; 
 function openComparison(id1, id2, push = true){
   const h1 = READY.find(h => h.id === id1), h2 = READY.find(h => h.id === id2);
   if (!h1 || !h2 || h1 === h2){ goHome(false); return; }
-  stop(); closeComparison(); killViewTriggers(); H = null;
+  leaveHome(); stop(); closeComparison(); killViewTriggers(); H = null;
   document.title = `${h1.name} vs ${h2.name} · Expressway Watch`;
   TL.visible = false; tlStop();
-  const show = () => { home.hidden = true; view.hidden = false; if (push) history.replaceState(null, "", "#" + compareHash(id1, id2)); scrollTo({top: 0, behavior: "instant"}); renderComparison(h1, h2); };
+  const show = () => { home.hidden = true; view.hidden = false; if (push) history.pushState(null, "", "#" + compareHash(id1, id2)); scrollTo({top: 0, behavior: "instant"}); renderComparison(h1, h2); };
   if (anim() && !home.hidden) G_.to(home, {opacity: 0, y: -20, duration: .3, ease: "power2.in", onComplete: () => { G_.set(home, {clearProps: "all"}); show(); }});
   else show();
 }
@@ -3781,7 +3287,7 @@ function renderComparison(h1, h2){
       <div class="cmpjump">${hs.map(h => `<button class="btn ghost" data-open="${h.id}">Open ${esc(h.name)} →</button>`).join("")}</div>
     </div>
   </div></header>
-  <div class="scrub"><div class="inner">
+  <div class="scrub" role="region" aria-label="Timeline"><div class="inner">
     <button class="play" id="playComp" aria-label="Play the timeline">${playIconB}</button>
     <div class="qlab" id="qlabComp"></div>
     <div class="track"><input type="range" id="qrComp" min="0" max="${P.length - 1}" value="${P.length - 1}" aria-label="Quarter"><div class="yrs" aria-hidden="true">${yrs}</div></div>
@@ -3799,7 +3305,7 @@ function renderComparison(h1, h2){
   </main>
   <footer class="inner foot">${footHTML()}</footer>`;
   $("#backComp").addEventListener("click", () => goHome());
-  $("#brandComp").addEventListener("click", e => { e.preventDefault(); goHome(); });
+  $("#brandComp").addEventListener("click", e => { e.preventDefault(); goHome(true, 0); });
   if ($("#shareComp")) $("#shareComp").addEventListener("click", () => shareLink(`${h1.name} vs ${h2.name}`, `How far along are the ${h1.name} and the ${h2.name}? Satellite estimates, quarter by quarter.`));
   view.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openHw(b.dataset.open)));
   $("#playComp").addEventListener("click", () => CMP.timer ? cmpStop() : cmpPlay());

@@ -39,3 +39,7 @@ def render(path):
 
 for name in ("docs/index.html", "docs/dashboard.html"):
     render(ROOT / name)
+
+import sys; sys.path.insert(0, str(ROOT / "tools"))
+from export_data import export
+export()

@@ -274,3 +274,6 @@ frag = frag.replace("</head>\n<body>", "").replace("\n</body>\n</html>", "")
 (ROOT / "docs/_fragment.html").write_text(frag, encoding="utf-8", newline="\n")        # the same page without its <html>/<head>/<body> shell
 print(f"index.html {len(web) // 1000} KB, dashboard.html {len(single) // 1000} KB; built {built};",
       [(h["name"], len(h.get("segs") or [])) for h in data])
+sys.path.insert(0, str(ROOT / "tools"))
+from export_data import export
+export()                                                    # docs/data/<highway>.csv, linked from the pages
