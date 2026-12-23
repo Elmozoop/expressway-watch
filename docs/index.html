@@ -220,7 +220,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .i3-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background-image:linear-gradient(rgba(170,190,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(170,190,220,.05) 1px,transparent 1px);background-size:56px 56px;
   -webkit-mask-image:radial-gradient(80% 70% at 60% 45%,#000 30%,transparent 80%);mask-image:radial-gradient(80% 70% at 60% 45%,#000 30%,transparent 80%)}
-#i3canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
+#i3canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .22s linear}
 .i3-ready #i3canvas{opacity:1}
 .i3-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .i3-lines path{fill:none;stroke:rgba(214,224,240,.42);stroke-width:1}
@@ -856,7 +856,7 @@ details .body a{color:var(--accent)}
   .lead,.lead-stats{position:relative;top:auto;bottom:auto;padding-top:20px} }
 
 /* ============ rework: report-cover opening, serif heads, ruled sections ============ */
-:root{--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+:root{--serif:"Source Serif 4","Serif Stand-in",Georgia,"Times New Roman",serif}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 .eyebrow{letter-spacing:.14em}
 /* the opening: sky behind the scene; scene and labels above; the words along the bottom */
@@ -1222,10 +1222,16 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
 .hw .compare-btn{position:relative;z-index:1}
 .bignum b{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}      /* the same figures as the cards and the comparison */
 /* the scene's own first frame, shown until the live one fades in over it; a tiny blurred copy is in the page itself */
-.i3-poster{position:absolute;inset:0;background:url(img/scene.webp) 50% 0/cover no-repeat,url(data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAAAwBwCdASo0ABYAPt1kqVAopaOipA2xEBuJZACsM74xb/vE6ACXX/9nFgzGFnjJK0nOWasjbVqXlLdWfc9W3MhTSYAA/uoK+D/6LinGTUCvsx6/Pb6EIbUtLuTlZd0QRNxnZ64k2F/dV9Vl87y381JNtGoQahzqDLzJyVvrCd/LWxz58Q9JUUuca6+gLNPxZKH7Q7Xxghvj2BP2QKwYp8NoTi3/QKZO2CLz7+SLQFLJBx/nVJsMX5GT1ULsBkClprTjk2Z039lToWzQmeAUrHyEIWMb7NO1I6zhHHS+o42LNbeSPGmWpzPeQfbQ0EycksTY+5Q9pz8n6jaxXl8IEveMMt7zOH7lDqyzWzOnHkFIPL9KV4WTQGP69hrNgtxtLV7R947rCYGAAA==) 50% 0/cover no-repeat;transition:opacity .5s .9s}
-@media not all and (min-aspect-ratio:4/5){ .i3-poster{background-image:url(img/scene-tall.webp),url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoJABYAPt1cpkyopSOiMAgBEBuJZFefRhYgAgANy++daAAA/urh9+gCavyfjKohDviIIXxN/uZCQLkjiTcTsDuBY7fugnolzgzWulnyY2gyBmPWfZXC6UglPiLchYYhqhYwQgAA)} }
+.i3-poster{position:absolute;inset:0;background:url(data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAABwBwCdASo1ABYAPt1eqVAopKOiqBgMARAbiWQAtRurCKgm8TW3gATSI5Kbwhsqb5+KWg5IrccRCyNvj/8SMVYTXcVx4AD+6gr84WcdEerWpw5bwxL8S/B18jssIxhV+TB1LUePdGVqqjrYoO75t+Omm4J9QKaBUJrIKohH5op2wThP+e3n7SzeBl30b2rGDnxkWq9oWHwBQTH3naPIaSSV9/jG0QyE0kpmAPlstAOs7AhNMNcBHT3gfybqbGHiueTqQSXOnv8gcENDCOVJOrba8M5A9xvIape77/uDeK5iXi1j6EZUq0Ws3lMJF/V4FeS0ApEEmLcrqDflSolsMCocdCJTrXq1UVhXcp8XdOzJazDp3WwGCgmpQPdbyJXYBg1sU2wzuIaSDgAA) 50% 0/cover no-repeat;transition:opacity 0s .4s}
+.i3-poster::after{content:"";position:absolute;inset:0;background:url(img/scene.webp) 50% 0/cover no-repeat;opacity:0;transition:opacity .35s ease-out}
+.i3-poster.sharp::after{opacity:1} .i3-poster.now::after{transition:none}
+@media not all and (min-aspect-ratio:4/5){ .i3-poster{background-image:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAwCdASoPABYAPt1apkyopSOiMAgBEBuJZGDrRgATiN2uEAD+6njSxXUVX13NfjV0dBPzVUQ+psCvEgtWWSe5apMnujox3yQ8469xh7m2aO2zPuIQ3uDlp0mry41MscBsU6AA)} .i3-poster::after{background-image:url(img/scene-tall.webp)} }
 .i3-ready .i3-poster{opacity:0}
+/* until the headline font arrives: Georgia at its width, so the headline does not jump when it does */
+@font-face{font-family:"Serif Stand-in";src:local("Georgia");font-weight:600;size-adjust:95%}
 .i3-none .i3-poster{display:none}
+.i3-ctl[hidden]{display:flex!important;visibility:hidden}      /* its place is kept, so the words don't move when it appears */
+.i3-none .i3-ctl{display:none!important}
 @media print{ .i3-poster{display:none} }
 </style>
 </head>
@@ -1239,6 +1245,12 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
       <nav class="nav" aria-label="Sections"><a href="#pick">Highways</a><a href="#build">How it's built</a><a href="#learn">How to read it</a><a class="hide-sm" href="https://github.com/Elmozoop/expressway-watch">Code</a></nav></div>
     <div class="i3-stage" id="i3stage">
       <div class="i3-poster" aria-hidden="true"></div>
+      <script>
+      // the sharp picture fades in over the blurred one once all of it is here (at once, if the browser already had it)
+      function posterSharp(){ var p = document.querySelector(".i3-poster"), i = new Image(), t = performance.now(); if (p.className.indexOf("sharp") > 0) return;
+        i.onload = function(){ if (performance.now() - t < 60) p.classList.add("now"); p.classList.add("sharp"); }; i.src = getComputedStyle(p, "::after").backgroundImage.slice(5, -2); }
+      if (!document.documentElement.classList.contains("deep")) posterSharp();
+      </script>
       <canvas id="i3canvas" role="img" aria-label="A model of an expressway being built: an excavator raises the embankment, a roller lays the gravel and a paver lays the asphalt"></canvas>
       <svg class="i3-lines" id="i3lines" aria-hidden="true"></svg>
       <div class="i3-labels" id="i3labels" aria-hidden="true"></div>
@@ -1991,6 +2003,10 @@ function focusPose(k, outP, outA){
 }
 // mode 0: on the tour; 1: flying to / holding a close-up; 2: gliding back. b runs 0..1 through a glide
 const FOC = {k: -1, mode: 0, b: 1, at: 0, fromP: new T.Vector3(), fromA: new T.Vector3(), lastP: new T.Vector3(), lastA: new T.Vector3()};
+// The still picture shown while this loads was taken from a fixed view: how far down the screen the shot is centred, and the
+// zoom. start() puts the live camera on exactly that view, at any window size, and it eases into its own framing from there.
+const STILL = {wide: [.27, 1.35], tall: [.27, 1]}; let GLIDE = 1;
+const start = () => { const v = W / H < .8 ? STILL.tall : STILL.wide; VIEW_Y = v[0] * H; VIEW_Z = v[1]; VIEW_SET = NaN; GLIDE = 0; };
 let W = 1, H = 1, VIEW_Y = null, VIEW_SET = NaN, VIEW_Z = null;                            // where on screen the shot is centred (px)
 function frame(){
   const a = W / H; camera.aspect = a; camera.fov = a < .8 ? 38 : 32;
@@ -2093,9 +2109,10 @@ function fly(t){
   // the shot is centred on the open band of the screen, between the top bar and the words, as the page lays it out
   { let bt = 0, bb = H; avoidRects.forEach(r => { if (r[3] < H * .5) bt = Math.max(bt, r[3]); else if (r[1] > H * .25) bb = Math.min(bb, r[1]); });
     const want = bb - bt > 120 ? bt + (bb - bt) * .5 : H * (W / H < .8 ? .3 : .35);
-    VIEW_Y = VIEW_Y == null ? want : VIEW_Y + (want - VIEW_Y) * .12;
+    const ease = .12 * GLIDE * GLIDE; GLIDE = Math.min(1, GLIDE + 1 / 70);       // from the still picture's view: gently at first
+    VIEW_Y = VIEW_Y == null ? want : VIEW_Y + (want - VIEW_Y) * ease;
     const zoom = W < 700 ? 1 : Math.min(1.4, Math.max(1, .5 / Math.max(.2, (bb - bt) / H)));   // the band under half the screen: lean in (not on a narrow phone)
-    VIEW_Z = VIEW_Z == null ? zoom : VIEW_Z + (zoom - VIEW_Z) * .12;
+    VIEW_Z = VIEW_Z == null ? zoom : VIEW_Z + (zoom - VIEW_Z) * ease;
     if (!(Math.abs(VIEW_Y - VIEW_SET) < .3) || Math.abs(camera.zoom - VIEW_Z) > .002){ VIEW_SET = VIEW_Y; camera.zoom = VIEW_Z; camera.setViewOffset(W, H, 0, H / 2 - VIEW_Y, W, H); camera.updateProjectionMatrix(); } }
   camera.position.copy(tmpA); camera.lookAt(tmpB);
   camera.updateMatrixWorld(); placeLabels(t);
@@ -2132,7 +2149,7 @@ function fly(t){
       renderer.render(scene, camera); await breath();
     }
   }
-  return {resize, lower, prime, frame: (p, t, ct) => { pose(t); fly(ct === undefined ? t : ct); renderer.render(scene, camera); },
+  return {resize, lower, prime, start, frame: (p, t, ct) => { pose(t); fly(ct === undefined ? t : ct); renderer.render(scene, camera); },
           pick, focus, release, reset: () => { FOC.mode = 0; FOC.k = -1; FOC.b = 1; }, moving: () => FOC.mode !== 0 && FOC.b < 1,
           tourAt: k => FOCUS[k][2] * LOOP / SHOTS.length, names: LABELS.map(l => l.name),
           span: () => [0, W, 0, H], spanX: () => [0, W], anchors: () => ({}), explodeOf: () => 0, ORDER: []};
@@ -2263,9 +2280,10 @@ function i3Tick(now){
   if (I3.last && now - I3.last < 30){ i3Run(); return; }
   const raw = I3.last ? (now - I3.last) / 1000 : 0, dt = Math.min(.05, raw); I3.last = now;
   const run = I3.q > 0 && !I3.paused;                                         // on the plainest setting, or paused, the cars stay parked
-  if (run){ I3.t += dt; if (I3.foc < 0) I3.ct += dt; }                       // the camera's clock waits while it holds a close-up
+  I3.soft = Math.min(1, (I3.soft || 0) + dt / 1.6); const go = dt * I3.soft;       // up to speed over the first second and a half
+  if (run){ I3.t += go; if (I3.foc < 0) I3.ct += go; }                       // the camera's clock waits while it holds a close-up
   const was = I3.p;
-  if (run) I3.lt = (I3.lt + dt) % LOOP_S;
+  if (run) I3.lt = (I3.lt + go) % LOOP_S;
   I3.p = LOOP_END * I3.lt / LOOP_S;
   if (run || I3.sc.moving() || I3.dirty || I3.p !== was){ i3Draw(I3.p, I3.t); I3.dirty = false; }
   if (I3.foc >= 0 && run && !I3.sc.moving()){
@@ -2323,7 +2341,7 @@ function startIntro(){
   // opened on another page (at first run the home page is not hidden yet, so the address says so): build it when someone comes home
   const elsewhere = !I3.ran && (DEEP || !!parseCompare(location.hash.slice(1))); I3.ran = true;
   if ($("#home").hidden || elsewhere){ I3.pending = true; return; }
-  I3.pending = false;
+  I3.pending = false; posterSharp();
   const sec = $("#intro");
   // the same content as lists: read out by screen readers, and shown when there is no 3D
   $("#i3static").innerHTML = `<h3>The layers, top to bottom</h3><ol>${LAYERS.map(l => `<li><i style="background:${STAGES[l.stage].c}"></i><b>${l.name}</b><p>${nb(l.what + " " + l.space)}</p></li>`).join("")}</ol>
@@ -2388,13 +2406,17 @@ async function i3Make(){
   {
     i3Measure();
     I3.p = 0;
+    if (I3.mode === "motion") I3.sc.start();                             // the same view as the picture it replaces
     i3Draw(I(), 0); I3.dirty = false;
     sec.classList.add("i3-ready"); sceneWire(); dispatchEvent(new Event("scene-up"));
     if (document.fonts) document.fonts.ready.then(i3Measure);        // the labels grow a little once the web font is in
     addEventListener("resize", debounce(() => { if (!I3.sc || $("#home").hidden) return; i3Size(); i3Draw(I(), I3.t); }, 150));
     if (I3.mode === "motion"){
-      if ("IntersectionObserver" in window) new IntersectionObserver(es => { I3.vis = es[es.length - 1].isIntersecting; I3.last = 0; i3Run(); }).observe(sec);
-      else i3Run();
+      // it holds still while it takes the picture's place, so nothing is seen twice, then sets off gently
+      setTimeout(() => {
+        if ("IntersectionObserver" in window) new IntersectionObserver(es => { I3.vis = es[es.length - 1].isIntersecting; I3.last = 0; i3Run(); }).observe(sec);
+        else i3Run();
+      }, 280);
       document.addEventListener("visibilitychange", () => { I3.last = 0; i3Run(); });
     }
   }
@@ -3203,16 +3225,6 @@ function growIn(trigger, reset, play){
   viewTriggers.push(ScrollTrigger.create({trigger, start: "top bottom", once: true, onEnter: () => { if (!done) reset(); }}));
   viewTriggers.push(ScrollTrigger.create({trigger, start: "top 85%", once: true, onEnter: () => { if (!done){ done = true; reset(); play(); } }}));
 }
-function revealIntro(){
-  // on a slow connection the words have been on screen for seconds by now: hiding them to bring them in again would be a glitch
-  const seen = performance.getEntriesByName("first-contentful-paint")[0];
-  if (seen && performance.now() - seen.startTime > 700) return;
-  // the headline rises line by line, then the words and buttons, and the numbers count up
-  const lines = document.querySelectorAll("#introTitle .line > span"), bits = document.querySelectorAll(".lead [data-in]"), stats = [...document.querySelectorAll("#herostats b")];
-  G_.timeline({defaults: {ease: "power4.out"}}).from(lines, {yPercent: 110, duration: 1, stagger: .1}).from(bits, {y: 24, opacity: 0, duration: .8, stagger: .1}, .35);
-  stats.forEach((b, k) => { const o = {v: 0}, to = +b.dataset.to, suf = b.dataset.suf; b.textContent = "0" + suf;
-    G_.to(o, {v: to, duration: 1.6 + k * .2, delay: .7, ease: "power2.out", onUpdate: () => b.textContent = Math.round(o.v) + suf}); });
-}
 function revealHero(){
   // the headline rises, the numbers count up and the time-lapse slides in as the hero scrolls into view.
   // Until then everything rests fully drawn; it drops to its start position only as it reaches the screen's edge.
@@ -3235,7 +3247,6 @@ function initMotion(){
   if (!window.gsap || !window.ScrollTrigger) return;
   G_ = window.gsap; G_.registerPlugin(ScrollTrigger);
   if (REDUCE) return;
-  revealIntro();
   revealHero();
   ScrollTrigger.create({trigger: "#story", start: "top 75%", once: true, onEnter: () => drawIn(storyMap, 0)});
   G_.matchMedia().add("(min-width: 961px)", () => {       // stacked in one column, they would slide into each other

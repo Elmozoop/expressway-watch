@@ -1,5 +1,9 @@
 # Changelog: how the method changed after checking it on real data
 
+## v5.7: a seamless opening
+- **One view.** The still picture and the live scene start from the same fixed view at any window size (measured: 0 px apart at four sizes, desktop to phone), so machines are no longer seen twice while one replaces the other. The scene holds still for the change-over, then sets off gently and eases into its own framing.
+- **No jolts.** The sharp picture fades in over the blurred one; the headline and figures stay put instead of vanishing to play an entrance; the Pause and Replay buttons have their place from the start; and until the headline font arrives, Georgia stands in at the same width.
+
 ## v5.6: the opening scene is there at once
 - **On a slow connection (60 kB/s) the animation took 15 s to appear, over an empty sky.** three.js was asked for last, almost 7 s in, and then shared the line with satellite photos from further down the page. Now a blurred preview is in the page itself (about 1 s), the scene's own first frame follows as a still picture (45 kB, 19 kB on phones; about 4 s), and the live scene fades in over the same view at about 9.5 s. On a medium connection (200 kB/s) the live scene shows at about 3 s instead of 5 s.
 - **Order.** The picture is requested while the page is still arriving, three.js right after it, and the time-lapse photos once the scene is up or someone scrolls near them. The scene no longer waits for the rest of the page to load.
