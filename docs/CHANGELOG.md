@@ -1,5 +1,12 @@
 # Changelog: how the method changed after checking it on real data
 
+## v5.6: the opening scene is there at once
+- **On a slow connection (60 kB/s) the animation took 15 s to appear, over an empty sky.** three.js was asked for last, almost 7 s in, and then shared the line with satellite photos from further down the page. Now a blurred preview is in the page itself (about 1 s), the scene's own first frame follows as a still picture (45 kB, 19 kB on phones; about 4 s), and the live scene fades in over the same view at about 9.5 s. On a medium connection (200 kB/s) the live scene shows at about 3 s instead of 5 s.
+- **Order.** The picture is requested while the page is still arriving, three.js right after it, and the time-lapse photos once the scene is up or someone scrolls near them. The scene no longer waits for the rest of the page to load.
+- **Weight.** Web fonts: 96 kB instead of 260 kB (one display size of the headline font, and only the letters used for its one italic line). three.js: only the parts the scene uses (`tools/vendor/three-entry.js`), a fifth smaller. GSAP moved behind the page's content, so the page first appears at 0.8 s instead of 1.7 s.
+- The headline and figures no longer replay their entrance when the script arrives after they have been read.
+- `tools/make_poster.py` takes the still pictures; run it after changing the scene or the opening's layout.
+
 ## v5.5: nothing freezes while it opens, and Back works
 - **Opening.** On a cold start the page is held up for about 340 ms in all instead of 700 to 870 ms, and the longest single freeze is about 200 ms instead of 340 to 490 ms (medians of six cold starts each, two runs, one laptop, web fonts left out). Highway pages open as before, in about 250 ms. The check for a graphics card runs in a worker; the 3D scene is built in some twenty short steps with a rest between them, and handed to the GPU in batches while it is still invisible; the "How to read it" charts are drawn once the page is up. The scene appears about 0.4 s later than before in exchange.
 - **Slow networks.** The scene and charts waited for the page's `load` event, which a slow web font could hold up for half a minute. They now wait 2.5 s at most.

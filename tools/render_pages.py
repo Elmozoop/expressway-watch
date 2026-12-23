@@ -6,7 +6,9 @@ already built into those pages.
 For changes to the page itself (layout, styles, scripts) when the results/ folders that
 build_dashboard.py reads aren't at hand. The highway data, satellite images, GSAP, three.js and
 the build date are carried over unchanged from each page; run build_dashboard.py to refresh them."""
-import pathlib, re
+import pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from poster import finish
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TEMPLATE = (ROOT / "tools/dashboard_template.html").read_text(encoding="utf-8")
@@ -21,8 +23,8 @@ def render(path):
     page = path.read_text(encoding="utf-8")
     vals = {
         "__HWIDS__": grab(r"var d = document\.documentElement, ids = (\[.*?\]);", page, "highway ids"),
-        # GSAP and three.js sit between the font <noscript> block and the page's <style>
-        "__GSAP__\n__THREE__": grab(r"</noscript>\n(?:<!--.*?-->\n<script src=[^\n]*\n)?(.*?)\n<style>", page, "GSAP / three.js", re.S).split("</style></noscript>\n", 1)[-1],
+        # GSAP and (in the single file) three.js sit between these marks, just before the page's own script
+        "__GSAP__\n__THREE__": grab(r"<!--LIBS-->\n(.*?)\n<!--/LIBS-->", page, "GSAP / three.js", re.S),
         "__HEROSTATS__": grab(r'<div class="herostats" id="herostats" data-in>(.*?)</div>\n', page, "hero stats", re.S),
         "__DATA__": grab(r"^const HIGHWAYS = (.*);$", page, "highway data"),
         "__IMAGES__": grab(r"^const IMAGES = (.*);$", page, "images"),
@@ -34,6 +36,7 @@ def render(path):
         if k not in out:
             raise SystemExit(f"{k} missing from the template")
         out = out.replace(k, v, 1)
+    out = finish(out, inline=path.name == "dashboard.html")
     path.write_text(out, encoding="utf-8", newline="\n")
     print(f"wrote {path.relative_to(ROOT)} ({len(out) // 1024} KB)")
 

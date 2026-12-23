@@ -238,7 +238,7 @@ if all(f.exists() for f in vendor_js):
     gsap = "\n".join("<script>\n" + f.read_text(encoding="utf-8").strip() + "\n</script>" for f in vendor_js)
 else:   # not in tools/vendor: reuse the copy built into the current page (as render_pages.py does)
     page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-    gsap = re.search(r"</noscript>\n(?:<!--.*?-->\n<script src=[^\n]*\n)?(.*?)\n<style>", page, re.S).group(1).split("</style></noscript>\n", 1)[-1].rstrip()
+    gsap = re.search(r"<!--LIBS-->\n(.*?)\n<!--/LIBS-->", page, re.S).group(1).rstrip()
 # the single file keeps the three.js build it already has (r149, without r160's deprecation warning)
 _dash = ROOT / "docs/dashboard.html"
 _m = re.search(r"<script>\n/\*\*\n \* @license\n \* Copyright 2010-\d+ Three\.js Authors.*?</script>",
@@ -264,7 +264,9 @@ def render(inline):
         html = html.replace(key, val)
     return html.replace("__GSAP__", gsap, 1).replace("__THREE__", three, 1)    # last, so library code is never scanned for placeholders
 
-web, single = render(inline=False), render(inline=True)
+sys.path.insert(0, str(ROOT / "tools"))
+from poster import finish
+web, single = finish(render(inline=False), False), finish(render(inline=True), True)
 (ROOT / "docs/vendor").mkdir(exist_ok=True)
 shutil.copyfile(ROOT / "tools/vendor/three.min.js", ROOT / "docs/vendor/three.min.js")   # served beside index.html
 (ROOT / "docs/index.html").write_text(web, encoding="utf-8", newline="\n")             # served at "/" by Netlify / GitHub Pages; images load from docs/img/sat/

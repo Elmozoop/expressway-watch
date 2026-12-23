@@ -28,14 +28,22 @@
   var h = location.hash.slice(1);
   if (ids.indexOf(h) >= 0 || /^compare[\/-]/.test(h)) d.classList.add("deep");
   var l = document.createElement("link"); l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap";
+  l.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@48,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap";
   document.head.appendChild(l);
+  var i = document.createElement("link"); i.rel = "stylesheet";      // the headline's one line in italics: just its letters
+  i.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,60,600&text=from%20space.&display=swap"; document.head.appendChild(i);
+  /*HOSTED*/
+  // The opening's first picture is asked for now, while the rest of this page is still arriving, and three.js right after it.
+  // Found later, on a slow connection, they queued behind everything else and the scene took 15 s to show.
+  if (!d.classList.contains("deep")){
+    var ask = function(href, as, then){ var p = document.createElement("link"); p.rel = "preload"; p.as = as; p.href = href; if (then){ p.setAttribute("fetchpriority", "high"); p.onload = p.onerror = then; } document.head.appendChild(p); };
+    ask(matchMedia("(min-aspect-ratio: 4/5)").matches ? "img/scene.webp" : "img/scene-tall.webp", "image", function(){ ask("vendor/three.min.js", "script"); });
+  }
+  /*END HOSTED*/
 })();
 </script>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@48,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>.scope,.ctas,#pick,#learn,#story,#trust,#foot1,.i3-stage,.i3-static,.nav a[href^="#"]{display:none!important}.intro3d{height:auto!important}</style></noscript>
-__GSAP__
-__THREE__
 <style>
 /* ============ tokens ============
    Expressway Watch design system — "Infrastructure Vernacular"
@@ -1213,6 +1221,12 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
 .hw.ready:has(.hw-open:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
 .hw .compare-btn{position:relative;z-index:1}
 .bignum b{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}      /* the same figures as the cards and the comparison */
+/* the scene's own first frame, shown until the live one fades in over it; a tiny blurred copy is in the page itself */
+.i3-poster{position:absolute;inset:0;background:url(img/scene.webp) 50% 0/cover no-repeat,url(__TINY__) 50% 0/cover no-repeat;transition:opacity .5s .9s}
+@media not all and (min-aspect-ratio:4/5){ .i3-poster{background-image:url(img/scene-tall.webp),url(__TINYTALL__)} }
+.i3-ready .i3-poster{opacity:0}
+.i3-none .i3-poster{display:none}
+@media print{ .i3-poster{display:none} }
 </style>
 </head>
 <body>
@@ -1224,6 +1238,7 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
     <div class="inner topbar i3-top"><a class="brand" href="#" id="brand1" aria-label="Expressway Watch, back to the top"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b705"/><path d="M7 52h50l-6-10H13z" fill="#a8734b"/><path d="M14 39h36l-2.5-6h-31z" fill="#bdb4a4"/><path d="M18 29.5h28l-2.4-7.5H20.4z" fill="#2e2f36"/><path d="M24 26h4M30 26h4M36 26h4" stroke="#eef2f7" stroke-width="1.6"/></svg><span>Expressway Watch</span></a>
       <nav class="nav" aria-label="Sections"><a href="#pick">Highways</a><a href="#build">How it's built</a><a href="#learn">How to read it</a><a class="hide-sm" href="https://github.com/Elmozoop/expressway-watch">Code</a></nav></div>
     <div class="i3-stage" id="i3stage">
+      <div class="i3-poster" aria-hidden="true"></div>
       <canvas id="i3canvas" role="img" aria-label="A model of an expressway being built: an excavator raises the embankment, a roller lays the gravel and a paver lays the asphalt"></canvas>
       <svg class="i3-lines" id="i3lines" aria-hidden="true"></svg>
       <div class="i3-labels" id="i3labels" aria-hidden="true"></div>
@@ -1358,6 +1373,10 @@ html{scrollbar-color:#4a4038 #17120f}                      /* a dark scrollbar, 
 <div id="tip" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<!--LIBS-->
+__GSAP__
+__THREE__
+<!--/LIBS-->
 <script>
 /* ================= data and helpers ================= */
 const HIGHWAYS = __DATA__;
@@ -2316,15 +2335,16 @@ function gpuName(){
     } catch (e){ end(null); }
   });
 }
-function i3None(){ I3.mode = "none"; $("#intro").classList.remove("i3-still"); $("#intro").classList.add("i3-none"); $("#i3static").classList.remove("sr-only"); }
+function i3None(){ dispatchEvent(new Event("scene-up")); I3.mode = "none"; $("#intro").classList.remove("i3-still"); $("#intro").classList.add("i3-none"); $("#i3static").classList.remove("sr-only"); }
 // building the scene holds the page up for a moment (making the WebGL context, sending ~600 shapes to the GPU), so it happens
 // once the page has finished loading, and never mid-scroll; three.js itself is fetched straight away
 let i3Scrolled = 0; addEventListener("scroll", () => { i3Scrolled = performance.now(); }, {passive: true});
 function i3Build(){ const p3 = needThree();
   const go = () => p3.then(i3Make, i3None);
+  // as soon as three.js is here: the steps are short enough not to need the rest of the page to have loaded first
   const when = () => { if (performance.now() - i3Scrolled < 350) return setTimeout(when, 200);
     if ("requestIdleCallback" in window) requestIdleCallback(go, {timeout: 900}); else setTimeout(go, 200); };
-  whenUp(() => setTimeout(when, 120)); }          // (if three.js cannot be fetched: the lists)
+  p3.then(when, i3None); }          // (if three.js cannot be fetched: the lists)
 async function i3Make(){
   if (I3.sc || I3.making || I3.mode === "none") return;
   if ($("#home").hidden){ I3.pending = true; return; }          // on a highway page just now: build it when someone comes home
@@ -2346,7 +2366,7 @@ async function i3Make(){
     i3Measure();
     I3.p = 0;
     i3Draw(I(), 0); I3.dirty = false;
-    sec.classList.add("i3-ready"); sceneWire();
+    sec.classList.add("i3-ready"); sceneWire(); dispatchEvent(new Event("scene-up"));
     if (document.fonts) document.fonts.ready.then(i3Measure);        // the labels grow a little once the web font is in
     addEventListener("resize", debounce(() => { if (!I3.sc || $("#home").hidden) return; i3Size(); i3Draw(I(), I3.t); }, 150));
     if (I3.mode === "motion"){
@@ -2380,6 +2400,7 @@ function tlShow(i, instant){
   const box = $("#scopeImg"), cur = box.querySelector(".cur"), nxt = box.querySelector(".next"), scan = box.querySelector(".scan"), q = snaps[i];
   const alt = `Satellite image of the ${G.name}, ${HERO.label}, ${pretty(q)}`;
   TL.i = i; tlReadout(i);
+  if (TL.held){ TL.held = q; cur.alt = alt; return; }              // not fetched yet: see release()
   if (instant || !anim()){ cur.src = HERO.imgs[q]; cur.alt = alt; return; }
   TL.busy = true; nxt.src = HERO.imgs[q]; nxt.alt = alt;
   const o = {p: 0};
@@ -2411,9 +2432,13 @@ function tlSetPlaying(on){
 function buildScope(){
   const box = $("#scopeImg");
   if (!HERO){ box.classList.remove("loading"); $("#scope").hidden = true; return; }
-  box.insertAdjacentHTML("afterbegin", `<img class="cur" alt="" fetchpriority="high"${DEEP ? ' loading="lazy"' : ""}><img class="next" alt="">`);
+  box.insertAdjacentHTML("afterbegin", `<img class="cur" alt=""><img class="next" alt="">`);
   const warm = () => { if (!warm.done){ warm.done = true; snaps.forEach(q => { const im = new Image(); im.src = HERO.imgs[q]; }); } };   // the time-lapse's other images
-  if (!DEEP) warm();
+  // these photos (200 kB) are a screen or two down: they wait until the opening scene is up, or someone scrolls near them
+  TL.held = snaps[0];
+  const release = () => { if (!TL.held) return; const q = TL.held; TL.held = null; box.querySelector(".cur").src = HERO.imgs[q]; warm(); };
+  addEventListener("scene-up", release, {once: true});
+  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); release(); } }, {rootMargin: "700px 0px"}).observe($("#scope")); else release();
   box.querySelector(".cur").addEventListener("load", () => box.classList.remove("loading"), {once: true});
   $("#tdots").innerHTML = snaps.map((q, k) => `<button class="t-dot" data-k="${k}" aria-label="Show ${pretty(q)}">${q.slice(0,4)}</button>`).join("");
   $("#tdots").querySelectorAll(".t-dot").forEach(b => b.addEventListener("click", () => { tlSetPlaying(false); if (!TL.busy) tlShow(+b.dataset.k); }));
@@ -3156,6 +3181,9 @@ function growIn(trigger, reset, play){
   viewTriggers.push(ScrollTrigger.create({trigger, start: "top 85%", once: true, onEnter: () => { if (!done){ done = true; reset(); play(); } }}));
 }
 function revealIntro(){
+  // on a slow connection the words have been on screen for seconds by now: hiding them to bring them in again would be a glitch
+  const seen = performance.getEntriesByName("first-contentful-paint")[0];
+  if (seen && performance.now() - seen.startTime > 700) return;
   // the headline rises line by line, then the words and buttons, and the numbers count up
   const lines = document.querySelectorAll("#introTitle .line > span"), bits = document.querySelectorAll(".lead [data-in]"), stats = [...document.querySelectorAll("#herostats b")];
   G_.timeline({defaults: {ease: "power4.out"}}).from(lines, {yPercent: 110, duration: 1, stagger: .1}).from(bits, {y: 24, opacity: 0, duration: .8, stagger: .1}, .35);
